@@ -53,23 +53,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media (min-width:820px){#ring{width:min(38vw,50vh,500px)}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
 .mrow{display:flex;align-items:flex-end;gap:8px;margin-top:4px;width:min(100%,520px)}
-#momo{flex:none;border:0;background:none;padding:0;width:clamp(96px,17vh,150px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#momo svg,#party .momo{display:block;width:100%;height:auto;overflow:visible}
-.momo .bod{transform-origin:60px 150px;animation:sway 3.2s ease-in-out infinite}
+#momo{flex:none;border:0;background:none;padding:0;width:clamp(80px,13vh,120px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#momo .mimg,#party .mimg{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite;-webkit-user-drag:none}
 @keyframes sway{50%{transform:rotate(3deg)}}
-.momo .armR{transform-origin:84px 96px}
-.momo .ear{transform-box:fill-box;transform-origin:bottom center;animation:ear 4s ease-in-out infinite}
-.momo .ear+.ear{animation-delay:-2s}
-@keyframes ear{50%{transform:rotate(-6deg)}}
-.talk .bod{animation:hop .5s ease-out 2}
+.talk .mimg{animation:hop .55s ease-out 3}
 @keyframes hop{40%{transform:translateY(-16px) rotate(-4deg)}}
-.talk .armR{animation:wave .35s ease-in-out 5 alternate}
-@keyframes wave{to{transform:rotate(-55deg)}}
 .cnt{position:relative;flex:1;margin-bottom:clamp(30px,6vh,60px);background:#fff;color:#0f1a3a;border-radius:22px;padding:12px 16px;font:900 clamp(18px,2.6vh,24px)/1.3 "Noto Sans KR",sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.15)}
 .cnt::before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
 .cnt b{color:#e08a00}
 .cnt.pop{animation:starpop .45s cubic-bezier(.3,1.6,.5,1)}
-#party .momo{width:min(30vw,170px);margin:0 auto -6px}
+#party .mimg{width:min(22vw,130px);margin:0 auto 4px}
 #list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 #list li{grid-column:span 2}#list li:nth-child(4){grid-column:2/span 2}
 .m{position:relative;width:100%;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:3px solid transparent;border-radius:28px;background:var(--card);color:var(--ink);font:900 18px/1.2 "Noto Sans KR",sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s,background .25s;box-shadow:0 6px 0 rgba(0,0,0,.08)}
@@ -264,28 +257,8 @@ function render(){
   $('total').innerHTML=`이번 달 완성한 별자리 <b>${mf}</b>개 · 지금까지 <b>${all}</b>개`;
 }
 
-// 모모: striped knit bunny friend
-const MC=['#f4a06b','#ffffff','#4fb35a','#c9e06b','#2fa4d8','#f7d3da','#7a4b2a'];
-function momoSVG(id){
-  const st=MC.map((c,k)=>`<rect y="${k*6}" width="10" height="6" fill="${c}"/>`).join('');
-  const P=`url(#${id})`;
-  return `<svg class="momo" viewBox="0 0 120 165" aria-hidden="true"><defs><pattern id="${id}" width="10" height="42" patternUnits="userSpaceOnUse">${st}</pattern></defs>
-  <g class="bod">
-   <rect x="42" y="128" width="15" height="34" rx="7.5" fill="${P}" stroke="#d8d0c0" stroke-width="1.5"/><rect x="63" y="128" width="15" height="34" rx="7.5" fill="${P}" stroke="#d8d0c0" stroke-width="1.5"/>
-   <rect x="18" y="92" width="14" height="44" rx="7" fill="${P}" stroke="#d8d0c0" stroke-width="1.5" transform="rotate(22 25 96)"/>
-   <g class="armR"><rect x="86" y="92" width="14" height="44" rx="7" fill="${P}" stroke="#d8d0c0" stroke-width="1.5" transform="rotate(-22 93 96)"/></g>
-   <rect x="34" y="86" width="52" height="52" rx="20" fill="${P}" stroke="#d8d0c0" stroke-width="1.5"/>
-   <ellipse class="ear" cx="44" cy="20" rx="9" ry="22" fill="#f3efe6" stroke="#d8d0c0" stroke-width="1.5" transform="rotate(-12 44 40)"/>
-   <ellipse class="ear" cx="76" cy="20" rx="9" ry="22" fill="#f3efe6" stroke="#d8d0c0" stroke-width="1.5" transform="rotate(12 76 40)"/>
-   <ellipse cx="44" cy="22" rx="4" ry="14" fill="#5cb85c" transform="rotate(-12 44 40)"/><ellipse cx="76" cy="22" rx="4" ry="14" fill="#5cb85c" transform="rotate(12 76 40)"/>
-   <circle cx="60" cy="60" r="34" fill="#f3efe6" stroke="#d8d0c0" stroke-width="1.5"/>
-   <circle cx="47" cy="55" r="3.6" fill="#2f8fd8"/><circle cx="73" cy="55" r="3.6" fill="#2f8fd8"/>
-   <path d="M43 62l-2 3M47 63v3.5M51 62l2 3M69 62l-2 3M73 63v3.5M77 62l2 3" stroke="#b5d335" stroke-width="1.8" stroke-linecap="round"/>
-   <path d="M56.5 64h7l-3.5 5z" fill="#7a4b2a"/>
-   <path d="M47 68v3q13 9 26 0v-3" fill="none" stroke="#e0559a" stroke-width="2.2" stroke-linecap="round"/>
-   <circle cx="40" cy="69" r="4.5" fill="#f7b6c8" opacity=".7"/><circle cx="80" cy="69" r="4.5" fill="#f7b6c8" opacity=".7"/>
-  </g></svg>`;
-}
+// 모모: knit bunny friend (picture made from the real doll)
+const momoImg=cls=>`<img class="${cls}" src="momo.png" alt="" draggable="false">`;
 const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 걸어 놓고 왔구나',sock:'양말 빨래통에 넣고 왔구나',shoe:'신발 정리하고 왔구나',teeth:'양치하고 왔구나',cup:'물 마시고 왔구나',book:'책 읽고 왔구나',toy:'장난감 정리하고 왔구나',potty:'화장실 다녀왔구나',bath:'목욕하고 왔구나',snack:'간식 맛있게 먹었구나'};
 // 지우 -> 지우야, 하은 -> 하은아
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
@@ -370,7 +343,7 @@ async function findCity(name){
     const g=r.results&&r.results[0];if(g){st.lat=g.latitude;st.lon=g.longitude;save();weather()}}catch(e){}
 }
 
-$('momo').innerHTML=momoSVG('ms1').replace('<svg class="momo"','<svg');$('pmomo').innerHTML=momoSVG('ms2');
+$('momo').innerHTML=momoImg('mimg');$('pmomo').innerHTML=momoImg('mimg');
 $('momo').addEventListener('click',()=>momoTalk(`안녕${st.kid?' '+call(st.kid):''}! 나는 모모야. 오늘도 별을 모아 보자!`));
 console.assert(call('지우')==='지우야'&&call('하은')==='하은아','vocative');
 console.assert(kindOf(0)==='sunny'&&kindOf(3)==='cloudy'&&kindOf(61)==='rain'&&kindOf(73)==='snow'&&kindOf(95)==='rain','weather map');
