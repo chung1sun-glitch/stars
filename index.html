@@ -30,7 +30,16 @@ body.night.cloudy,body.night.rain{background:#0e1224 radial-gradient(90% 80% at 
 .drop{animation:fall 1.1s linear infinite}.flake{animation:fall 8s linear infinite}.cloud{animation:drift 40s ease-in-out infinite alternate}
 @keyframes fall{from{transform:translateY(-140px)}to{transform:translateY(1150px)}}
 @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(50px)}}
-main{position:relative;max-width:1100px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+html,body{height:100%;overflow:hidden}
+main{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+main::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100dvh;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 84px max(24px,env(safe-area-inset-left))}
+.page>*{width:100%;max-width:1180px;margin-left:auto;margin-right:auto}
+.p1{display:flex;flex-direction:column}
+.p1 .top{flex:1;align-content:center}
+.dots{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:99px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.dots button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 22px;font-weight:700;color:var(--sub)}
+.dots button.on{background:var(--lit);color:#2a1d00}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 h1{font:900 clamp(32px,5vw,48px)/1.05 "Noto Sans KR",sans-serif;letter-spacing:-.03em;margin:8px 0 4px}
 .sub{color:var(--sub);font-size:16px}
@@ -40,7 +49,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .top{display:grid;gap:18px 40px;margin-top:14px}
 @media (min-width:820px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
 .ring{display:grid;place-items:center}
-#ring{width:min(80vw,380px);height:auto;overflow:visible}
+#ring{width:min(80vw,46vh,440px);height:auto;overflow:visible}
+@media (min-width:820px){#ring{width:min(40vw,62vh,520px)}.p1 .m{min-height:min(88px,11vh);font-size:24px}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
 .cnt{font:900 24px/1.2 "Noto Sans KR",sans-serif;text-align:center;margin-top:8px}
 .cnt b{color:var(--lit)}
@@ -66,7 +76,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .nav button{border:0;background:var(--card);border-radius:12px;min-width:44px;min-height:44px;font-size:22px;font-weight:900}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .h{font-size:14px;color:var(--sub)}
-.cal .d{min-height:58px;border-radius:12px;padding:4px 2px;background:var(--card)}
+.cal .d{min-height:min(58px,7.5vh);border-radius:12px;padding:4px 2px;background:var(--card)}
 .cal .d i{display:block;font-style:normal;font-size:13px;color:var(--sub);text-align:left;padding-left:6px}
 .cal .d svg{width:26px;height:26px}
 .cal .we,.cal .x{background:transparent}
@@ -116,7 +126,8 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 </head>
 <body class="day sunny">
 <div id="sky" aria-hidden="true"></div>
-<main>
+<main id="pages">
+<section class="page p1" aria-label="오늘">
 <header>
   <div><h1 id="title">오늘의 별자리</h1><div class="sub" id="sub"></div></div>
   <button class="gear" id="edit">설정</button>
@@ -125,10 +136,14 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
   <div class="ring"><svg id="ring" viewBox="0 0 200 200" role="img" aria-label="오늘의 별자리"></svg><div class="cnt" id="cnt"></div></div>
   <div id="today"></div>
 </div>
+</section>
+<section class="page p2" aria-label="달력">
+<header><div><h1>별자리 달력</h1><div class="sub">기록은 이 기기에 저장돼요</div></div></header>
 <section class="box"><h2>이번 주</h2><div class="wk" id="wk"></div></section>
 <section class="box"><h2><span id="mt"></span><span class="nav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></span></h2><div class="cal" id="cal"></div><p class="total" id="total"></p></section>
-<p class="note">기록은 이 기기에 저장돼요.</p>
+</section>
 </main>
+<nav class="dots" aria-label="화면"><button data-p="0" class="on" aria-label="오늘 화면">오늘</button><button data-p="1" aria-label="달력 화면">달력</button></nav>
 
 <div id="party" role="dialog" aria-modal="true" aria-label="별자리 완성"><div>
   <svg viewBox="0 0 200 200" id="bigc"></svg>
@@ -315,6 +330,11 @@ console.assert(kindOf(0)==='sunny'&&kindOf(3)==='cloudy'&&kindOf(61)==='rain'&&k
 render();weather();
 setInterval(weather,30*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
+// two pages: swipe or tap the pills
+const pg=$('pages'),dots=[...document.querySelectorAll('.dots button')];
+dots.forEach(b=>b.addEventListener('click',()=>pg.scrollTo({left:+b.dataset.p*pg.clientWidth,behavior:still()?'auto':'smooth'})));
+pg.addEventListener('scroll',()=>{const i=Math.round(pg.scrollLeft/pg.clientWidth);dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'page':'false')})},{passive:true});
+addEventListener('resize',()=>{const i=dots.findIndex(b=>b.classList.contains('on'));pg.scrollLeft=i*pg.clientWidth});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
