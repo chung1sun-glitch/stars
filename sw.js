@@ -1,5 +1,5 @@
 // network first, fall back to cache so the app opens offline
-const C='byeoljari-v9';
+const C='byeoljari-v10';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','momo.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
