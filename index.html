@@ -90,7 +90,28 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 .row input{flex:1}
 .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .acts .no{background:none;border:2px solid #0f1a3a;border-radius:16px;min-height:54px;padding:0 22px;font-weight:700;color:#0f1a3a}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* motion */
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.shoot{animation:shoot 9s linear infinite}
+@keyframes shoot{0%,85%{transform:translate(0,0);opacity:0}87%{opacity:1}100%{transform:translate(-460px,280px);opacity:0}}
+.sunray{transform-origin:860px 120px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.new{transform-box:fill-box;transform-origin:center;animation:starpop .8s cubic-bezier(.3,1.7,.5,1)}
+@keyframes starpop{0%{transform:scale(0) rotate(-120deg);opacity:0}100%{transform:none;opacity:1}}
+.draw{stroke-dasharray:130;stroke-dashoffset:130;animation:draw .7s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.35);opacity:.05}}
+#ring.full{animation:spinin 1.2s ease-out}
+@keyframes spinin{from{transform:rotate(-72deg) scale(.9)}}
+.m.bump{animation:bump .45s}
+@keyframes bump{35%{transform:scale(1.04) rotate(-1deg)}70%{transform:scale(.99)}}
+.m:not(.on) .tag{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-4px)}}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:10;width:22px;height:22px;margin:-11px 0 0 -11px}
+#photo-prev{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#eef1f8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
 <body class="day sunny">
@@ -116,6 +137,8 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 <dialog id="dlg"><form id="form">
   <h3>미션</h3><p>별이 다섯 개라 미션도 다섯 개예요.</p><div id="rows"></div>
   <h3>이름</h3><p>이 기기에만 저장돼요.</p><div class="row"><input id="kid" maxlength="10" placeholder="예: 별이" aria-label="아이 이름"></div>
+  <h3>사진</h3><p>별자리 가운데에 들어가요. 별을 이을수록 밝아져요. 이 기기에만 저장돼요.</p>
+  <div class="row" style="align-items:center"><img id="photo-prev" alt=""><input type="file" id="photo" accept="image/*" aria-label="사진 고르기"><button type="button" class="no" id="nophoto" style="min-height:46px">빼기</button></div>
   <h3>날씨 지역</h3><div class="row"><input id="city" maxlength="20" aria-label="지역"></div>
   <div class="row"><select id="force" aria-label="배경 직접 고르기"><option value="">자동 (지금 날씨)</option><option value="day sunny">낮 맑음</option><option value="day cloudy">낮 흐림</option><option value="day rain">낮 비</option><option value="day snow">낮 눈</option><option value="night sunny">밤 맑음</option><option value="night cloudy">밤 흐림</option><option value="night rain">밤 비</option><option value="night snow">밤 눈</option></select></div>
   <div class="acts"><button type="button" class="no" id="cancel">취소</button><button type="submit" class="ok">저장</button></div>
@@ -147,6 +170,8 @@ const LS='byeoljari-v1';
 let st={missions:DEF,days:{},kid:'',city:'진천',lat:36.8553,lon:127.4356,force:'',wx:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+let photo=localStorage.getItem(LS+'-photo')||'';
+let fresh=false,clipN=0; // animate the star that was just lit
 let now=new Date(),today=key(now),view=new Date(now.getFullYear(),now.getMonth(),1);
 
 // constellation inside a 5-segment ring
@@ -154,12 +179,13 @@ const P=(r,a)=>[100+r*Math.sin(a),100-r*Math.cos(a)];
 const starPath=(R,r,x=0,y=0)=>{let d='';for(let k=0;k<10;k++){const a=k*Math.PI/5,q=k%2?r:R;d+=(k?'L':'M')+(x+q*Math.sin(a)).toFixed(1)+' '+(y-q*Math.cos(a)).toFixed(1)}return d+'Z'};
 const pts=[0,1,2,3,4].map(k=>P(66,k*2*Math.PI/5));
 const ORD=[0,2,4,1,3,0];
-function constellation(n){
+function constellation(n,anim){
   const lit='var(--lit)';
+  const cid='pc'+(++clipN);const pic=photo?`<clipPath id="${cid}"><circle cx="100" cy="100" r="24"/></clipPath><image href="${photo}" x="76" y="76" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})" opacity="${n>=5?1:.25+n*.13}" style="transition:opacity .8s"/><circle cx="100" cy="100" r="24" fill="none" stroke="${n>=5?lit:'var(--line)'}" stroke-width="2"/>`:'';
   const ring=[0,1,2,3,4].map(k=>{const a0=-Math.PI/2+k*2*Math.PI/5+.07,a1=a0+2*Math.PI/5-.14,R=94,p=a=>(100+R*Math.cos(a)).toFixed(1)+' '+(100+R*Math.sin(a)).toFixed(1);return `<path d="M${p(a0)} A${R} ${R} 0 0 1 ${p(a1)}" fill="none" stroke="${k<n?lit:'var(--ring)'}" stroke-width="7" stroke-linecap="round"/>`}).join('');
-  const lines=ORD.slice(0,-1).map((a,i)=>{const b=ORD[i+1],on=n>=5||i<n-1;return `<line x1="${pts[a][0].toFixed(1)}" y1="${pts[a][1].toFixed(1)}" x2="${pts[b][0].toFixed(1)}" y2="${pts[b][1].toFixed(1)}" stroke="${on?lit:'var(--line)'}" stroke-width="${on?2.8:1.3}" ${on?'':'stroke-dasharray="3 5"'} stroke-linecap="round"/>`}).join('');
-  const stars=ORD.slice(0,5).map((k,i)=>{const on=i<n,[x,y]=pts[k];return (on?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="var(--lit)" opacity=".2"/>`:'')+`<path d="${starPath(on?13:8,on?5.5:3.4,x,y)}" fill="${on?lit:'var(--dot)'}"/>`}).join('');
-  return ring+lines+stars;
+  const lines=ORD.slice(0,-1).map((a,i)=>{const b=ORD[i+1],on=n>=5||i<n-1;const nw=anim&&on&&(i===n-2||(n>=5&&i===4));const L=`x1="${pts[a][0].toFixed(1)}" y1="${pts[a][1].toFixed(1)}" x2="${pts[b][0].toFixed(1)}" y2="${pts[b][1].toFixed(1)}" stroke-linecap="round"`;return nw?`<line ${L} stroke="var(--line)" stroke-width="1.3" stroke-dasharray="3 5"/><line ${L} class="draw" stroke="${lit}" stroke-width="2.8"/>`:`<line ${L} stroke="${on?lit:'var(--line)'}" stroke-width="${on?2.8:1.3}" ${on?'':'stroke-dasharray="3 5"'}/>`}).join('');
+  const stars=ORD.slice(0,5).map((k,i)=>{const on=i<n,[x,y]=pts[k],nw=anim&&i===n-1;return (on?`<circle class="glow" style="animation-delay:-${i*.5}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="var(--lit)" opacity=".22"/>`:'')+`<path ${nw?'class="new"':''} d="${starPath(on?13:8,on?5.5:3.4,x,y)}" fill="${on?lit:'var(--dot)'}"/>`}).join('');
+  return ring+pic+lines+stars;
 }
 const tiny=n=>`<svg viewBox="-12 -12 24 24" role="img" aria-label="별 ${n}개"><path d="${starPath(11,4.6)}" fill="${n?'var(--lit)':'var(--ring)'}" opacity="${n>=5||!n?1:.25+n*.12}"/></svg>`;
 
@@ -173,9 +199,10 @@ function sky(){
   const cloud=(x,y,c,k)=>`<g class="cloud"><g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><ellipse rx="95" ry="38"/><ellipse cx="-48" cy="-18" rx="52" ry="38"/><ellipse cx="40" cy="-32" rx="62" ry="48"/></g></g>`;
   if(night){
     const many=kind==='sunny'?90:25;
-    for(let i=0;i<many;i++) s+=`<circle cx="${(i*149)%1000}" cy="${(i*67)%720}" r="${1+(i%3)*.8}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`;
+    for(let i=0;i<many;i++) s+=`<circle class="${i%3?'':'tw'}" style="animation-delay:-${(i*.7)%3}s" cx="${(i*149)%1000}" cy="${(i*67)%720}" r="${1+(i%3)*.8}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`;
+    if(kind==='sunny') s+='<g class="shoot"><line x1="900" y1="60" x2="990" y2="5" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></g><g class="shoot" style="animation-delay:-4.5s"><line x1="620" y1="200" x2="700" y2="150" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>';
     if(kind==='sunny') s+='<circle cx="860" cy="120" r="46" fill="#ffe7a3"/><circle cx="882" cy="104" r="42" fill="#1a2659"/>';
-  } else if(kind==='sunny') s+='<circle cx="860" cy="120" r="120" fill="#ffd66b" opacity=".25"/><circle cx="860" cy="120" r="64" fill="#ffd66b"/>'+cloud(180,160,'#fff',.9)+cloud(560,260,'#fff',.6);
+  } else if(kind==='sunny') s+='<g class="sunray">'+Array.from({length:12},(_,i)=>`<rect x="854" y="-60" width="12" height="70" rx="6" fill="#ffd66b" opacity=".35" transform="rotate(${i*30} 860 120)"/>`).join('')+'</g><circle cx="860" cy="120" r="120" fill="#ffd66b" opacity=".25"/><circle cx="860" cy="120" r="64" fill="#ffd66b"/>'+cloud(180,160,'#fff',.9)+cloud(560,260,'#fff',.6);
   if(kind!=='sunny'){const c=night?['#323c63','#3a456f']:['#f4f6fa','#e6ebf2'];s+=cloud(160,110,c[0],1.5)+cloud(560,70,c[1],1.8)+cloud(900,200,c[0],1.3)}
   if(kind==='rain') for(let i=0;i<70;i++){const x=(i*137)%1000,y=(i*53)%900;s+=`<line class="drop" style="animation-delay:-${((i*.37)%1.1).toFixed(2)}s" x1="${x}" y1="${y}" x2="${x-8}" y2="${y+32}" stroke="${night?'#9fc4ff':'#6f8fb8'}" stroke-width="3" stroke-linecap="round" opacity=".6"/>`}
   if(kind==='snow') for(let i=0;i<60;i++) s+=`<circle class="flake" style="animation-delay:-${((i*.9)%8).toFixed(1)}s" cx="${(i*163)%1000}" cy="${(i*71)%900}" r="${4+(i%4)*2}" fill="#fff" opacity="${night?.8:.95}" ${night?'':'stroke="#c9d6ea" stroke-width="1"'}/>`;
@@ -191,7 +218,7 @@ function render(){
   const W={sunny:tod==='night'?'맑은 밤':'맑음',cloudy:'흐림',rain:'비',snow:'눈'};
   $('sub').textContent=`${now.getMonth()+1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일 · ${st.city} ${W[kind]}${st.wx&&!st.force&&typeof st.wx.temp==='number'?' '+Math.round(st.wx.temp)+'°':''}`;
   const off=weekend(now),dn=done(),n=off?0:dn.length;
-  $('ring').innerHTML=constellation(n);
+  $('ring').innerHTML=constellation(n,fresh);fresh=false;
   $('ring').classList.toggle('full',n>=5);
   $('cnt').innerHTML=off?'주말엔 별도 쉬어요':n>=5?'별자리 <b>완성!</b>':n?`별 <b>${n}</b>개 연결 · ${5-n}개 남았어요`:'첫 번째 별을 켜 볼까요?';
   $('today').innerHTML=off?`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`
@@ -218,10 +245,31 @@ $('today').addEventListener('click',e=>{
   today=key(new Date());
   const i=+b.dataset.i,dn=done().slice(),at=dn.indexOf(i),was=dn.length;
   if(at>=0)dn.splice(at,1);else dn.push(i);
-  st.days[today]=dn;save();render();
-  if(at<0){chime(true);if(dn.length>=5&&was<5){$('bigc').innerHTML=constellation(5);$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
+  st.days[today]=dn;save();fresh=at<0;render();
+  if(at<0){const nb=document.querySelector(`.m[data-i="${i}"]`);nb.classList.add('bump');burst(nb,dn.length);}
+  if(at<0){chime(true);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
 });
 $('yay').addEventListener('click',()=>$('party').classList.remove('show'));
+
+// sparkles: a burst at the button, then one star flies into the constellation
+const STAR=`<svg viewBox="-12 -12 24 24" width="22" height="22"><path d="${starPath(11,4.6)}" fill="#ffd66b"/></svg>`;
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fx(x,y){const e=document.createElement('div');e.className='fx';e.innerHTML=STAR;e.style.transform=`translate(${x}px,${y}px)`;document.body.appendChild(e);return e}
+function burst(btn,n){
+  if(still())return;
+  const b=btn.getBoundingClientRect(),x=b.right-60,y=b.top+b.height/2;
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2,d=50+Math.random()*40,e=fx(x,y);
+    e.animate([{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d}px) scale(1) rotate(180deg)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove()}
+  const r=$('ring').getBoundingClientRect(),p=pts[ORD[n-1]],tx=r.left+p[0]/200*r.width,ty=r.top+p[1]/200*r.height,e=fx(x,y);
+  e.animate([{transform:`translate(${x}px,${y}px) scale(1.4)`},{transform:`translate(${(x+tx)/2}px,${Math.min(y,ty)-120}px) scale(2) rotate(200deg)`},{transform:`translate(${tx}px,${ty}px) scale(.6) rotate(360deg)`,opacity:.2}],{duration:700,easing:'ease-in-out'}).onfinish=()=>e.remove();
+}
+function confetti(){
+  if(still())return;
+  const W=innerWidth,H=innerHeight,C=['#ffd66b','#ff8fab','#8ecbff','#b9f3a6','#fff'];
+  for(let k=0;k<60;k++){const e=fx(Math.random()*W,-30);e.style.zIndex=11;e.querySelector('path').setAttribute('fill',C[k%5]);
+    const x=Math.random()*W,dx=(Math.random()-.5)*200,s=.6+Math.random()*1.2;
+    e.animate([{transform:`translate(${x}px,-30px) scale(${s}) rotate(0)`},{transform:`translate(${x+dx}px,${H+40}px) scale(${s}) rotate(${720*(Math.random()-.5)}deg)`}],{duration:2200+Math.random()*1800,delay:Math.random()*700,easing:'cubic-bezier(.3,.1,.6,1)',fill:'backwards'}).onfinish=()=>e.remove()}
+}
 $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()});
 $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
 
@@ -229,10 +277,18 @@ const opts=Object.keys(ICONS).map(k=>`<option value="${k}">${LABEL[k]}</option>`
 $('edit').addEventListener('click',()=>{
   $('rows').innerHTML=st.missions.map((m,i)=>`<div class="row"><select id="mi${i}" aria-label="${i+1}번 그림">${opts}</select><input id="mt${i}" maxlength="14" aria-label="${i+1}번 미션" value="${esc(m.t)}"></div>`).join('');
   st.missions.forEach((m,i)=>$('mi'+i).value=m.i);
-  $('kid').value=st.kid;$('city').value=st.city;$('force').value=st.force;
+  $('kid').value=st.kid;$('city').value=st.city;$('force').value=st.force;$('photo-prev').src=photo||'icon-192.png';$('photo').value='';
   $('dlg').showModal();
 });
 $('cancel').addEventListener('click',()=>$('dlg').close());
+// photo stays on this device; shrink so localStorage is not filled
+$('photo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{const S=360,c=document.createElement('canvas');c.width=c.height=S;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
+    photo=c.toDataURL('image/jpeg',.82);try{localStorage.setItem(LS+'-photo',photo)}catch(x){alert('사진을 저장하지 못했어요')}$('photo-prev').src=photo;render();URL.revokeObjectURL(img.src)};
+  img.src=URL.createObjectURL(f);
+});
+$('nophoto').addEventListener('click',()=>{photo='';localStorage.removeItem(LS+'-photo');$('photo-prev').src='icon-192.png';render()});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   st.missions=st.missions.map((m,i)=>({t:$('mt'+i).value.trim()||m.t,i:$('mi'+i).value}));
