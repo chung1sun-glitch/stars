@@ -263,13 +263,45 @@ const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 
 // 지우 -> 지우야, 하은 -> 하은아
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
 let talkUntil=0,talkTimer=0;
-function momoTalk(text){
-  talkUntil=Date.now()+4500;const c=$('cnt');c.textContent=text;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+// 모모 voice clips (recorded with Clova Dubbing); {n} = child's name in the bubble text
+const VO={
+ hello:[['hello1','안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],['hello2','{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
+ tickle:[['hello3','간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
+ hand:[['hand1','손 씻고 왔구나! 세균들이 도망갔어! 멋져!'],['hand2','뽀득뽀득! 손이 반짝반짝하네! 최고야!']],
+ bag:[['bag1','가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!'],['bag2','가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!']],
+ shirt:[['shirt1','옷 걸어 놓고 왔구나! 옷이 고맙대. 멋져!'],['shirt2','옷걸이에 쏙! 정리 대장!']],
+ sock:[['sock1','양말 빨래통에 넣고 왔구나! 냄새 양말 잡았다! 멋져!']],
+ shoe:[['shoe1','신발 정리하고 왔구나! 신발들이 나란히 섰네. 멋져!'],['shoe2','신발 짝꿍 맞추기 성공! 최고!']],
+ teeth:[['teeth1','양치하고 왔구나! 이가 하얗게 웃고 있어. 멋져!']],
+ left:{4:['left4','첫 번째 별 반짝!'],3:['left3','별 두 개! 반이나 왔어!'],2:['left2','별 세 개! 조금만 더!'],1:['left1','딱 하나 남았어! 할 수 있어!']},
+ done:[['done1','우와! 별자리를 다 완성했어! 최고야!'],['done2','반짝반짝 별자리 완성! 오늘도 해냈다! 하이파이브!']],
+ weekend:[['weekend1','오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나!']]
+};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let AC=null;const BUF={};
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
+async function load(k){if(BUF[k])return BUF[k];const r=await fetch('voice/'+k+'.mp3');BUF[k]=await ac().decodeAudioData(await r.arrayBuffer());return BUF[k]}
+function preload(){Object.values(VO).flatMap(v=>Array.isArray(v)?v:Object.values(v)).forEach(([k])=>load(k).catch(()=>{}))}
+// play clips back to back; false if any is missing (caller falls back to TTS)
+async function playClips(keys){
+  try{const c=ac(),bufs=await Promise.all(keys.map(load));let t=c.currentTime+.05;
+    for(const b of bufs){const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(t);t+=b.duration-.45}
+    return (t-c.currentTime)*1000;
+  }catch(e){return 0}
+}
+async function momoVO(lines){
+  const text=lines.map(l=>l[1]).join(' ').replace(/\{n\}/g,st.kid||'친구');
+  const ms=await playClips(lines.map(l=>l[0]));
+  momoTalk(text,ms?ms+600:0);
+}
+function momoTalk(text,ms){
+  const hold=ms||4500;
+  talkUntil=Date.now()+hold;const c=$('cnt');c.textContent=text;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
   const m=$('momo');m.classList.remove('talk');void m.offsetWidth;m.classList.add('talk');
-  say(text);clearTimeout(talkTimer);talkTimer=setTimeout(()=>{m.classList.remove('talk');render()},4600);
+  if(!ms)say(text);clearTimeout(talkTimer);talkTimer=setTimeout(()=>{m.classList.remove('talk');render()},hold+100);
 }
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;u.pitch=1.45;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function chime(up){try{const c=new (window.AudioContext||window.webkitAudioContext)();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
+function chime(up){try{const c=ac();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
 
 $('today').addEventListener('click',e=>{
   const b=e.target.closest('.m');if(!b)return;
@@ -278,7 +310,12 @@ $('today').addEventListener('click',e=>{
   if(at>=0)dn.splice(at,1);else dn.push(i);
   st.days[today]=dn;save();fresh=at<0;render();
   if(at<0){const nb=document.querySelector(`.m[data-i="${i}"]`);nb.classList.add('bump');burst(nb,dn.length);}
-  const m=st.missions[i],who=call(st.kid);if(at<0)setTimeout(()=>momoTalk(dn.length>=5&&was<5?`우와! 별자리를 다 완성했어! 최고야${who?', '+who:''}!`:`${DID[m.i]||m.t+' 했구나'}! 멋져${who?' '+who:''}!`),300);
+  const m=st.missions[i],who=call(st.kid);
+  if(at<0)setTimeout(()=>{
+    if(dn.length>=5&&was<5) return momoVO([pick(VO.done)]);
+    if(VO[m.i]) return momoVO([pick(VO[m.i]),VO.left[5-dn.length]]);
+    momoTalk(`${DID[m.i]||m.t+' 했구나'}! 멋져${who?' '+who:''}!`);
+  },350);
   if(at<0){chime(true);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
 });
 $('yay').addEventListener('click',()=>$('party').classList.remove('show'));
@@ -344,7 +381,10 @@ async function findCity(name){
 }
 
 $('momo').innerHTML=momoImg('mimg');$('pmomo').innerHTML=momoImg('mimg');
-$('momo').addEventListener('click',()=>momoTalk(`안녕${st.kid?' '+call(st.kid):''}! 나는 모모야. 오늘도 별을 모아 보자!`));
+let lastPoke=0;
+$('momo').addEventListener('click',()=>{const now=Date.now(),again=now-lastPoke<12000;lastPoke=now;
+  momoVO([weekend(new Date())?VO.weekend[0]:again?VO.tickle[0]:pick(VO.hello)])});
+addEventListener('pointerdown',()=>{ac();preload()},{once:true});
 console.assert(call('지우')==='지우야'&&call('하은')==='하은아','vocative');
 console.assert(kindOf(0)==='sunny'&&kindOf(3)==='cloudy'&&kindOf(61)==='rain'&&kindOf(73)==='snow'&&kindOf(95)==='rain','weather map');
 render();weather();
