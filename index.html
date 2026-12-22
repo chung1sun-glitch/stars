@@ -23,7 +23,7 @@ body.day{color-scheme:light;--ink:#0f1a3a;--sub:#5f6b8f;--card:#f2f5fb;--cardon:
 body.day.cloudy{background:linear-gradient(#cdd6e2,#f1f4f8 70%) fixed}
 body.day.rain{background:linear-gradient(#b9c6d6,#e8edf3 70%) fixed}
 body.day.snow{background:linear-gradient(#dbe6f4,#fbfdff 70%) fixed}
-body.night{color-scheme:dark;--ink:#f4f6ff;--sub:#aab4e0;--card:rgba(255,255,255,.07);--cardon:rgba(255,214,107,.13);--cardonink:#fff;--line:rgba(255,255,255,.22);--dot:rgba(255,255,255,.45);--lit:var(--gold);--ring:rgba(255,255,255,.12);--panel:rgba(255,255,255,.07);color:var(--ink);background:#0a0f2a radial-gradient(90% 80% at 25% 15%,#1f2d6b,#0a0f2a 70%) fixed}
+body.night{color-scheme:dark;--ink:#f4f6ff;--sub:#aab4e0;--card:rgba(255,255,255,.07);--cardon:rgba(255,214,107,.26);--cardonink:#fff;--line:rgba(255,255,255,.22);--dot:rgba(255,255,255,.45);--lit:var(--gold);--ring:rgba(255,255,255,.12);--panel:rgba(255,255,255,.07);color:var(--ink);background:#0a0f2a radial-gradient(90% 80% at 25% 15%,#1f2d6b,#0a0f2a 70%) fixed}
 body.night.cloudy,body.night.rain{background:#0e1224 radial-gradient(90% 80% at 25% 15%,#2a3354,#0e1224 70%) fixed}
 #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #sky svg{width:100%;height:100%}
@@ -50,19 +50,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @media (min-width:820px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
 .ring{display:grid;place-items:center}
 #ring{width:min(80vw,46vh,440px);height:auto;overflow:visible}
-@media (min-width:820px){#ring{width:min(40vw,62vh,520px)}.p1 .m{min-height:min(88px,11vh);font-size:24px}}
+@media (min-width:820px){#ring{width:min(40vw,62vh,520px)}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
 .cnt{font:900 24px/1.2 "Noto Sans KR",sans-serif;text-align:center;margin-top:8px}
 .cnt b{color:var(--lit)}
-#list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.m{width:100%;min-height:76px;display:flex;align-items:center;gap:16px;padding:0 20px;border:2px solid transparent;border-radius:20px;background:var(--card);color:var(--ink);font:700 22px "Noto Sans KR",sans-serif;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s,background .25s}
-.night .m{border-color:rgba(255,255,255,.12)}
-.m:active{transform:scale(.98)}
-.m svg{width:52px;height:52px;flex:none}
-.m .tag{margin-left:auto;font-size:15px;font-weight:700;border-radius:99px;padding:4px 14px;color:var(--sub);border:2px solid var(--line);white-space:nowrap}
-.m.on{background:var(--cardon);color:var(--cardonink)}
-.night .m.on{border-color:rgba(255,214,107,.6)}
-.m.on .tag{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#list li{grid-column:span 2}#list li:nth-child(4){grid-column:2/span 2}
+.m{position:relative;width:100%;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:3px solid transparent;border-radius:28px;background:var(--card);color:var(--ink);font:900 18px/1.2 "Noto Sans KR",sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s,background .25s;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.night .m{border-color:rgba(255,255,255,.14);box-shadow:none}
+.m:active{transform:scale(.96)}
+.m .ic{position:relative;font-size:clamp(58px,min(8.5vw,12vh),110px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.m .ic small{position:absolute;right:-.3em;bottom:-.15em;font-size:.48em}
+.m .lb{opacity:.85}
+.m .stamp{position:absolute;top:-14px;right:-14px;width:56px;height:56px;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.m.on{background:var(--cardon);color:var(--cardonink);border-color:var(--gold)}
+.m.on .stamp{display:block;animation:starpop .6s cubic-bezier(.3,1.7,.5,1)}
+.m:not(.on) .ic{animation:wig 2.8s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:none}78%{transform:rotate(-9deg) scale(1.06)}86%{transform:rotate(8deg) scale(1.06)}}
 .rest{background:var(--panel);border-radius:24px;padding:28px 20px;text-align:center}
 .rest b{display:block;font:900 30px/1.2 "Noto Sans KR",sans-serif;margin-bottom:6px}
 .rest span{color:var(--sub)}
@@ -117,7 +121,6 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 @keyframes spinin{from{transform:rotate(-72deg) scale(.9)}}
 .m.bump{animation:bump .45s}
 @keyframes bump{35%{transform:scale(1.04) rotate(-1deg)}70%{transform:scale(.99)}}
-.m:not(.on) .tag{animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(-4px)}}
 .fx{position:fixed;left:0;top:0;pointer-events:none;z-index:10;width:22px;height:22px;margin:-11px 0 0 -11px}
 #photo-prev{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#eef1f8}
@@ -161,17 +164,9 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 
 <script>
 {
-const ICONS={
- hand:'<path d="M28 62V34a5 5 0 0 1 10 0v18V24a5 5 0 0 1 10 0v26V28a5 5 0 0 1 10 0v24-14a5 5 0 0 1 10 0v26c0 12-9 22-21 22s-19-6-23-14l-8-14a5 5 0 0 1 8-5z" fill="#ffd2b0" stroke="#7a4a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="18" r="5" fill="#4cc9f0"/><circle cx="88" cy="32" r="4" fill="#4cc9f0"/><circle cx="16" cy="22" r="4" fill="#4cc9f0"/>',
- bag:'<path d="M50 6v12" stroke="#7a4a2a" stroke-width="5" stroke-linecap="round"/><path d="M36 22q14-10 28 0" fill="none" stroke="#7a4a2a" stroke-width="4"/><rect x="22" y="22" width="56" height="66" rx="16" fill="#ef476f"/><rect x="32" y="56" width="36" height="22" rx="7" fill="#ffd6e0"/>',
- shirt:'<path d="M50 8a6 6 0 1 1 6 6v6" fill="none" stroke="#7a4a2a" stroke-width="3"/><path d="M50 20 14 34h72z" fill="none" stroke="#7a4a2a" stroke-width="3"/><path d="M38 32 18 40l6 16 10-4v38h32V52l10 4 6-16-20-8q-12 8-24 0z" fill="#06d6a0" stroke="#04775a" stroke-width="3" stroke-linejoin="round"/>',
- sock:'<path d="M34 10h24v40l16 16a12 12 0 0 1-17 17L38 64q-4-4-4-10z" fill="#ffd166" stroke="#a0711a" stroke-width="3" stroke-linejoin="round"/><path d="M34 22h24" stroke="#ef476f" stroke-width="6"/>',
- shoe:'<path d="M14 66V46q10 0 16-10l22 14q16 6 30 8 8 2 8 10v6H14z" fill="#118ab2" stroke="#0b4f69" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="72" width="78" height="10" rx="5" fill="#fff" stroke="#0b4f69" stroke-width="3"/>',
- cup:'<path d="M26 26h48l-6 62H32z" fill="#bde0fe" stroke="#3a6ea5" stroke-width="3" stroke-linejoin="round"/><path d="M29 48h42l-4 38H33z" fill="#4cc9f0"/>',
- book:'<path d="M50 22q-16-10-36-6v62q20-4 36 6 16-10 36-6V16q-20-4-36 6z" fill="#fff" stroke="#3a3a7a" stroke-width="3" stroke-linejoin="round"/><path d="M50 22v62" stroke="#3a3a7a" stroke-width="3"/>',
- toy:'<rect x="16" y="44" width="68" height="44" rx="6" fill="#f4a261" stroke="#8a4b16" stroke-width="3"/><circle cx="36" cy="30" r="13" fill="#ef476f"/><rect x="54" y="16" width="24" height="24" rx="4" fill="#06d6a0"/>'
-};
-const LABEL={hand:'손',bag:'가방',shirt:'옷',sock:'양말',shoe:'신발',cup:'물',book:'책',toy:'장난감'};
+// pictures a 5-year-old can read: big emoji + small hint
+const ICONS={hand:['🙌','🫧'],bag:['🎒','🪝'],shirt:['👕','🪝'],sock:['🧦','🧺'],shoe:['👟','✨'],teeth:['🪥','🦷'],cup:['🥛',''],book:['📚',''],toy:['🧸','📦'],potty:['🚽',''],bath:['🛁','🫧'],snack:['🍎','']};
+const LABEL={hand:'손 씻기',bag:'가방',shirt:'옷',sock:'양말',shoe:'신발',teeth:'양치',cup:'물 마시기',book:'책',toy:'장난감 정리',potty:'화장실',bath:'목욕',snack:'간식'};
 const DEF=[{t:'손 씻기',i:'hand'},{t:'가방 걸기',i:'bag'},{t:'옷 걸어 놓기',i:'shirt'},{t:'양말 빨래통에',i:'sock'},{t:'신발 정리하기',i:'shoe'}];
 const WD=['일','월','화','수','목','금','토'];
 const $=id=>document.getElementById(id);
@@ -237,7 +232,7 @@ function render(){
   $('ring').classList.toggle('full',n>=5);
   $('cnt').innerHTML=off?'주말엔 별도 쉬어요':n>=5?'별자리 <b>완성!</b>':n?`별 <b>${n}</b>개 연결 · ${5-n}개 남았어요`:'첫 번째 별을 켜 볼까요?';
   $('today').innerHTML=off?`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`
-   :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" data-i="${i}" aria-pressed="${on}"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[m.i]||ICONS.hand}</svg>${esc(m.t)}<span class="tag">${on?'★ 연결':'눌러요'}</span></button></li>`}).join('')}</ul>`;
+   :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${(ICONS[m.i]||ICONS.hand)[0]}<small>${(ICONS[m.i]||ICONS.hand)[1]}</small></span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button></li>`}).join('')}</ul>`;
   const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
   let w='';for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);w+=`<div class="${k===today?'now':''}">${tiny((st.days[k]||[]).length)}<span>${WD[x.getDay()]}</span></div>`}
   $('wk').innerHTML=w;
@@ -253,6 +248,7 @@ function render(){
   $('total').innerHTML=`이번 달 완성한 별자리 <b>${mf}</b>개 · 지금까지 <b>${all}</b>개`;
 }
 
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;u.pitch=1.2;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function chime(up){try{const c=new (window.AudioContext||window.webkitAudioContext)();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
 
 $('today').addEventListener('click',e=>{
@@ -262,6 +258,7 @@ $('today').addEventListener('click',e=>{
   if(at>=0)dn.splice(at,1);else dn.push(i);
   st.days[today]=dn;save();fresh=at<0;render();
   if(at<0){const nb=document.querySelector(`.m[data-i="${i}"]`);nb.classList.add('bump');burst(nb,dn.length);}
+  const nm=st.missions[i].t;if(at<0)setTimeout(()=>say(dn.length>=5&&was<5?'별자리 완성! 최고야'+(st.kid?', '+st.kid:'')+'!':nm+', 잘했어요!'),350);
   if(at<0){chime(true);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
 });
 $('yay').addEventListener('click',()=>$('party').classList.remove('show'));
@@ -288,7 +285,7 @@ function confetti(){
 $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()});
 $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()});
 
-const opts=Object.keys(ICONS).map(k=>`<option value="${k}">${LABEL[k]}</option>`).join('');
+const opts=Object.keys(ICONS).map(k=>`<option value="${k}">${ICONS[k][0]} ${LABEL[k]}</option>`).join('');
 $('edit').addEventListener('click',()=>{
   $('rows').innerHTML=st.missions.map((m,i)=>`<div class="row"><select id="mi${i}" aria-label="${i+1}번 그림">${opts}</select><input id="mt${i}" maxlength="14" aria-label="${i+1}번 미션" value="${esc(m.t)}"></div>`).join('');
   st.missions.forEach((m,i)=>$('mi'+i).value=m.i);
