@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lit);outline-offset:3px}
 .gear{background:var(--panel);border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:700}
 .top{display:grid;gap:18px 40px;margin-top:14px}
-@media (min-width:820px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+@media (orientation:landscape){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
 .ring{display:grid;place-items:center;position:relative}
 /* December: the Hangul tree video in a little window beside the constellation */
 /* December: the Hangul tree plays behind everything */
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* landscape: the whole tree stands on the left, behind the see-through constellation, edges fading into the night */
 @media (orientation:landscape){body:has(#tree:not([hidden])){background:#040812}#tree{object-fit:contain;object-position:0 100%;filter:brightness(.8) saturate(1.1);background:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%);mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%)}}
 #ring{width:min(80vw,46vh,440px);height:auto;overflow:visible}
-@media (min-width:820px){#ring{width:min(38vw,43vh,500px)}}
+@media (orientation:landscape){#ring{width:min(38vw,43vh,500px)}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
 .mrow{display:flex;align-items:flex-end;gap:8px;margin-top:4px;width:min(100%,560px)}
 #momo{flex:none;border:0;background:none;padding:0;width:clamp(70px,11vh,112px);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @keyframes twk{50%{transform:scale(1.5) rotate(20deg);opacity:.4}}
 #list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 #list{max-width:calc((100dvh - 215px)*1.36);margin:0 auto;width:100%}
-@media (max-width:819px){#ring{width:min(80vw,26vh)}#list{max-width:max(330px,calc((100dvh - 790px)*1.39))}}
+@media (orientation:portrait){#ring{width:min(80vw,26vh)}#list{max-width:max(330px,calc((100dvh - 820px)*1.39))}}
 #list li{grid-column:span 2}#list li:nth-child(4){grid-column:2/span 2}
 .m{position:relative;width:100%;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:5px solid #fff;border-radius:32px;background:linear-gradient(170deg,var(--c2) 0%,var(--c) 55%);color:#3b2a14;font:900 19px/1.2 "Noto Sans KR",sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s,box-shadow .1s;box-shadow:0 9px 0 var(--d),0 14px 18px rgba(0,0,0,.18)}
 .m::after{content:"";position:absolute;left:14%;top:7%;width:34%;height:12%;border-radius:99px;background:rgba(255,255,255,.55);pointer-events:none}
@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .m .ic{position:relative;font-size:clamp(40px,min(8.5vw,12vh,9.5dvh - 30px),110px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .m{container-type:inline-size}
 .m .ic img{display:block;height:64cqw;width:auto;max-width:84cqw;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
-.m .lb{background:rgba(255,255,255,.75);border-radius:99px;padding:2px 12px}
+.m .lb{background:rgba(255,255,255,.75);border-radius:99px;padding:2px 12px;white-space:nowrap;font-size:min(1em,12.5cqw)}
 .m .stamp{position:absolute;top:-14px;right:-14px;width:56px;height:56px;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .m.on{border-color:#ffe066;box-shadow:0 9px 0 var(--d),0 0 0 4px #fff3b0,0 0 26px 6px rgba(255,214,107,.75)}
 .m.on .stamp{display:block;animation:starpop .6s cubic-bezier(.3,1.7,.5,1)}
