@@ -12,8 +12,23 @@ const shrink=file=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjec
   img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};img.src=u});
 function openMemo(){const v=!!memo;$('memo').className='show '+(v?'view':'ask');$('mhint').textContent='';
   if(v){$('mimg').src=memoURL;const [y,m,d]=memo.at.split('-').map(Number);$('mdate').textContent=`${y}년 ${m}월 ${d}일 ⭐`}}
-const closeMemo=()=>{$('memo').className=''};
-async function saveMemo(input){const f=input.files[0];input.value='';if(!f)return;$('mhint').textContent='사진을 담는 중…';
+// in-page camera (works on iPad and computers); the file picker is only a fallback
+let stream=null;
+const camOff=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('mvid').srcObject=null};
+const closeMemo=()=>{camOff();$('memo').className=''};
+$('mshoot').addEventListener('click',async()=>{
+  if(!navigator.mediaDevices?.getUserMedia)return $('mcam').click();
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});
+    $('mvid').srcObject=stream;$('memo').className='show cam';$('mhint').textContent='';await $('mvid').play().catch(()=>{})}
+  catch(e){camOff();$('mhint').textContent='카메라를 켤 수 없어요. 카메라 허용을 확인하거나 앨범에서 골라 주세요.'}});
+$('msnap').addEventListener('click',()=>{const v=$('mvid');if(!v.videoWidth)return;
+  // square crop, mirrored like the preview the child saw
+  const sz=Math.min(v.videoWidth,v.videoHeight),c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d');
+  g.translate(sz,0);g.scale(-1,1);g.drawImage(v,(v.videoWidth-sz)/2,(v.videoHeight-sz)/2,sz,sz,0,0,sz,sz);
+  const f=$('mflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  c.toBlob(b=>{camOff();if(b)saveFile(b);else $('mhint').textContent='사진을 저장하지 못했어요. 다시 해 볼까요?'},'image/jpeg',.92)});
+async function saveMemo(input){const f=input.files[0];input.value='';if(f)saveFile(f)}
+async function saveFile(f){$('mhint').textContent='사진을 담는 중…';
   try{const blob=await shrink(f);await mtx('readwrite',x=>x.put({ym:APP.today().slice(0,7),blob,at:APP.today()}));navigator.storage?.persist?.().catch(()=>{});
     await loadMemo();openMemo();chime(true);confetti()}
   catch(e){$('mhint').textContent='사진을 저장하지 못했어요. 다시 해 볼까요?'}}

@@ -253,7 +253,12 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 #memo.show{display:grid}
 #memo .mc{background:#fff;border-radius:28px;padding:26px 24px 18px;text-align:center;width:min(92vw,520px);color:#3b2a14;font-weight:800}
 #memo.view .mc{background:none;color:#fff}
-#memo .ask,#memo .view{display:none}#memo.ask .ask,#memo.view .view{display:block}
+#memo .ask,#memo .view,#memo .cam{display:none}#memo.ask .ask,#memo.view .view,#memo.cam .cam{display:block}
+#memo.cam .mc{background:none;color:#fff}
+#memo .vf{position:relative;width:min(84vw,60vh,460px);aspect-ratio:1;margin:0 auto 16px;border-radius:24px;overflow:hidden;background:#000;border:6px solid #fff}
+#mvid{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#mflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#mflash.go{animation:flash .5s ease-out}@keyframes flash{from{opacity:1}}
+#msnap{font-size:min(28px,3.6vh);padding:16px 34px}
 #memo .ask p{font-size:min(26px,3.4vh);margin:4px 0 18px}
 .mbtn{position:relative;display:inline-block;padding:14px 24px;border-radius:99px;background:#ffd43b;font-size:min(22px,3vh);margin:6px;cursor:pointer;box-shadow:0 5px 0 #e0a800}
 .mbtn.alt{background:#e9e4ff;box-shadow:0 5px 0 #b9aef5}
@@ -325,7 +330,8 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
 <div id="ghint" aria-live="polite"></div>
 <div id="memo" role="dialog" aria-modal="true" aria-label="추억 사진"><div class="mc">
   <div class="ask"><p>별자리에 남길 사진 1장을<br>찍어 볼까요? 📸</p>
-    <label class="mbtn">📸 찍기<input type="file" id="mcam" accept="image/*" capture="user"></label><label class="mbtn alt">🖼 앨범에서<input type="file" id="mlib" accept="image/*"></label></div>
+    <button type="button" class="mbtn" id="mshoot">📸 찍기</button><input type="file" id="mcam" accept="image/*" capture="user" hidden><label class="mbtn alt">🖼 앨범에서<input type="file" id="mlib" accept="image/*"></label></div>
+  <div class="cam"><div class="vf"><video id="mvid" playsinline muted autoplay></video><i class="flash" id="mflash"></i></div><button type="button" class="mbtn" id="msnap">📸 찰칵!</button></div>
   <div class="view"><div class="pol"><img id="mimg" alt="이번 달 추억 사진"><p id="mdate"></p><span class="ps s1">⭐</span><span class="ps s2">✨</span><span class="ps s3">🌟</span></div>
     <div class="tools"><button type="button" id="mre">다시 찍기</button><button type="button" id="mdel">지우기</button></div></div>
   <p id="mhint" aria-live="polite"></p><button type="button" id="mclose">닫기</button></div></div>
