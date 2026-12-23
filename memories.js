@@ -10,12 +10,31 @@ async function loadMemo(){let m=null;try{m=await mtx('readonly',x=>x.get(APP.tod
 const shrink=file=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const k=Math.min(1,800/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('encode')),'image/jpeg',.7)};
   img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};img.src=u});
-function openMemo(){const v=!!memo;$('memo').className='show '+(v?'view':'ask');$('mhint').textContent='';
-  if(v){$('mimg').src=memoURL;const [y,m,d]=memo.at.split('-').map(Number);$('mdate').textContent=`${y}년 ${m}월 ${d}일 ⭐`}}
+const ASK='별자리에 남길 사진 1장을<br>찍어 볼까요? 📸';
+// rec/url: a past month from the album (view only); ask: text for the 'take a photo' screen
+function openMemo(rec,ask,url){const r=rec||memo,v=!!r;$('memo').className='show '+(v?'view':'ask')+(rec?' past':'');$('mhint').textContent='';
+  $('memo').querySelector('.ask p').innerHTML=ask||ASK;
+  if(v){$('mimg').src=url||memoURL;const [y,m,d]=r.at.split('-').map(Number);$('mdate').textContent=`${y}년 ${m}월 ${d}일 ⭐`}}
 // in-page camera (works on iPad and computers); the file picker is only a fallback
 let stream=null;
 const camOff=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('mvid').srcObject=null};
-const closeMemo=()=>{camOff();$('memo').className=''};
+const closeMemo=()=>{camOff();const back=$('memo').classList.contains('past');$('memo').className='';if(back)$('album').classList.add('show')};
+
+// album: one polaroid slot per month of the year
+let aYear=0,aURLs=[],years=[];
+const freeURLs=()=>{aURLs.forEach(u=>URL.revokeObjectURL(u));aURLs=[]};
+async function openAlbum(y){let all=[];try{all=await mtx('readonly',x=>x.getAll())}catch(e){}
+  const now=+APP.today().slice(0,4);years=[...new Set(all.map(r=>+r.ym.slice(0,4)).concat(now))].sort();aYear=y||now;freeURLs();
+  $('ayear').textContent=`${aYear}년 추억 앨범`;$('aprev').disabled=aYear<=years[0];$('anext').disabled=aYear>=years[years.length-1];
+  const by=Object.fromEntries(all.filter(r=>r.ym.startsWith(aYear+'-')).map(r=>[+r.ym.slice(5),r]));
+  $('agrid').innerHTML=[...Array(12)].map((_,i)=>{const r=by[i+1];if(!r)return `<div class="aslot empty"><span class="ph">☆</span><b>${i+1}월</b></div>`;
+    const u=URL.createObjectURL(r.blob);aURLs.push(u);return `<button type="button" class="aslot" data-m="${i+1}"><img src="${u}" alt="${i+1}월 추억 사진"><b>${i+1}월</b></button>`}).join('');
+  $('agrid').onclick=e=>{const b=e.target.closest('.aslot[data-m]');if(!b)return;const r=by[+b.dataset.m];$('album').classList.remove('show');openMemo(r,'',b.querySelector('img').src)};
+  $('album').classList.add('show')}
+$('albumbtn').addEventListener('click',()=>openAlbum());
+$('aprev').addEventListener('click',()=>openAlbum(aYear-1));
+$('anext').addEventListener('click',()=>openAlbum(aYear+1));
+$('aclose').addEventListener('click',()=>{$('album').classList.remove('show');freeURLs()});
 $('mshoot').addEventListener('click',async()=>{
   if(!navigator.mediaDevices?.getUserMedia)return $('mcam').click();
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});
