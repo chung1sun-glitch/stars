@@ -157,15 +157,19 @@ header .hr{display:flex;align-items:center}
 .page.p3{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(76px,9vh)}
 .p3 h1{margin:4px 0 0}
 .gstage{flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#fff;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
-.pals{display:flex;align-items:flex-end;justify-content:center;gap:min(24px,3vw)}
-.pals .mo{height:min(230px,24vh);transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
-.pals .kid{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:min(20px,2.4vh)}
-.pals .kid .ph{width:min(190px,21vh);height:min(190px,21vh);border-radius:50%;object-fit:cover;border:7px solid #ffd43b;box-shadow:0 6px 0 #e0a100;transform-origin:50% 100%;animation:sway 2.4s 1.2s ease-in-out infinite}
-.pals .kid .nop{background:#fff1a8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(56px,6vh);color:#6b6290;animation:none}
-.pals .kid .nop small{font-size:min(17px,2vh);font-weight:900}
-.gstage.ready .ph{animation:jump .8s .4s ease-in-out infinite}
-.pals .kid span{width:min(150px,16vh);height:min(150px,16vh);border-radius:50%;object-fit:cover;border:6px solid #ffd43b;background:#fff1a8;display:grid;place-items:center;font-size:min(90px,10vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
-.pals .gb{font-size:min(120px,14vh);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;animation:bump 1.8s ease-in-out infinite;margin-bottom:min(20px,2vh)}
+.pals{display:flex;align-items:center;justify-content:center;gap:min(28px,3vw)}
+.pals .fc{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:min(22px,2.6vh);color:#3b2a14}
+.pals .fc:first-child{transform:rotate(-6deg)}.pals .fc:last-child{transform:rotate(6deg)}
+.pals .ph{width:min(190px,21vh);height:min(190px,21vh);border-radius:50%;object-fit:cover;border:7px solid #fff;box-shadow:0 0 0 5px #ffd43b,0 8px 18px rgba(0,0,0,.15);animation:sway 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.pals .mf{background:#cdeeff}
+.pals .fc:last-child .ph{animation-delay:1.3s}
+.pals .nop{background:#fff1a8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(52px,6vh);color:#6b6290;animation:none}
+.pals .nop small{font-size:min(16px,2vh);font-weight:900}
+.box3{position:relative;display:grid;place-items:center;width:min(380px,38vh);aspect-ratio:1;background:radial-gradient(circle,#fff3b0 0%,#fff8d6 45%,rgba(255,255,255,0) 70%);border-radius:50%}
+.box3 img{width:82%;height:auto;animation:bump 1.8s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.12))}
+.box3 .yay{position:absolute;top:0;right:4%;font-size:min(60px,7vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.gstage.ready .box3 img{animation:jump .8s ease-in-out infinite}
+.gstage.ready .ph{animation:jump .8s ease-in-out infinite}
 .gname{font:900 min(34px,4.2vh)/1.2 "Noto Sans KR",sans-serif}
 .slots{display:flex;flex-wrap:wrap;justify-content:center;gap:min(10px,1.2vh);max-width:min(900px,100%)}
 .slots i{font-style:normal;width:min(52px,6vh);height:min(52px,6vh);border-radius:50%;background:#efeaff;display:grid;place-items:center;font-size:min(34px,4vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
@@ -369,8 +373,10 @@ function renderGifts(){
   $('gtitle').textContent=`${+ym.slice(5)}월 선물`;
   $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
   $('gstage').className='gstage'+(ok?' ready':'');
-  $('gstage').innerHTML=`<div class="pals"><img class="mo" src="momo-yay.png" alt="모모"><span class="gb" aria-hidden="true">${got?'🎉':esc(g.e)}</span><div class="kid">${photo?`<img class="ph" src="${photo}" alt="">`:'<button type="button" class="ph nop" id="addph">📷<small>사진 넣기</small></button>'}${esc(st.kid)}</div></div>
-    <div class="gname">${esc(g.t)}</div>
+  $('gstage').innerHTML=`<div class="pals"><div class="fc"><img class="ph mf" src="momo-face.png" alt=""><b>모모</b></div>
+    <div class="box3"><img src="gift.png" alt="선물">${got?'<span class="yay">🎉</span>':''}</div>
+    <div class="fc">${photo?`<img class="ph" src="${photo}" alt="">`:'<button type="button" class="ph nop" id="addph">📷<small>사진 넣기</small></button>'}<b>${esc(st.kid)||'나'}</b></div></div>
+    <div class="gname">${g.e==="🎁"?"":esc(g.e)+" "}${esc(g.t)}</div>
     <div class="slots" aria-label="별자리 ${n}개 완성">${Array.from({length:g.n},(_,i)=>`<i class="${i<n?'on':''}">${i<n?'⭐':''}</i>`).join('')}</div>
     ${got?'<div class="gcount">이번 달 선물을 받았어요! 다음 달에 또 만나요</div>':ok?'<button id="claim">선물 받기!</button>':`<div class="gcount">별자리를 ${g.n-Math.min(n,g.n)}번 더 완성하면 선물!</div>`}`;
 }
