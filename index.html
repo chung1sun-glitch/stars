@@ -52,6 +52,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* December: the Hangul tree video in a little window beside the constellation */
 /* December: the Hangul tree plays behind everything */
 #tree{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.6) saturate(1.1);background:#040812;z-index:-1;pointer-events:none}
+/* landscape: the whole tree stands on the left, behind the see-through constellation, edges fading into the night */
+@media (orientation:landscape){body:has(#tree:not([hidden])){background:#040812}#tree{object-fit:contain;object-position:0 100%;filter:brightness(.8) saturate(1.1);background:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%);mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%)}}
 #ring{width:min(80vw,46vh,440px);height:auto;overflow:visible}
 @media (min-width:820px){#ring{width:min(38vw,43vh,500px)}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
