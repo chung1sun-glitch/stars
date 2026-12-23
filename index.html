@@ -156,7 +156,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 header .hr{display:flex;align-items:center}
 .page.p3{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(76px,9vh)}
 .p3 h1{margin:4px 0 0}
-.gstage{position:relative;flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#fff;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
+.gstage{position:relative;flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#cfe8f5 url(meadow.jpg) center bottom/cover no-repeat;overflow:hidden;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
+.gstage.tall{background-image:url(meadow-tall.jpg)}
 .road{width:100%;height:100%;min-height:0;flex:1;overflow:visible;font-family:"Noto Sans KR",sans-serif}
 .road .me{animation:hop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -360,22 +361,24 @@ function renderGifts(){
   const ym=today.slice(0,7),g=st.gift,n=monthDone(ym),got=!!st.gotM[ym],ok=n>=g.n&&!got;
   $('gtitle').textContent=`${+ym.slice(5)}월 선물`;
   $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
-  $('gstage').className='gstage'+(ok?' ready':'');
+  $('gstage').className='gstage'+(ok?' ready':'')+(innerHeight>innerWidth*1.1?' tall':'');
   // star road: Momo (start) -> one star per finished day -> gift; the child's photo stands on the last lit star
-  const N=g.n,pt=k=>{const t=N>1?k/(N-1):.5;return [255+t*555,360-t*150+55*Math.sin(t*Math.PI*2.5)]},P=Array.from({length:N},(_,k)=>pt(k)),R=Math.max(16,Math.min(30,330/N));
-  const at=got?[860,120]:n?[P[Math.min(n,N)-1][0],P[Math.min(n,N)-1][1]-R-58]:[130,250];
-  const line=[[130,385],...P,[860,215]].map(q=>q.map(v=>v.toFixed(0)).join(',')).join(' ');
-  $('gstage').innerHTML=`<svg class="road" viewBox="0 0 1000 540" role="img" aria-label="별자리 ${n}개 완성, 선물까지 ${Math.max(0,N-n)}개">
-    <defs><clipPath id="cm"><circle cx="130" cy="385" r="88"/></clipPath><clipPath id="ck"><circle cx="${at[0]}" cy="${at[1]}" r="50"/></clipPath></defs>
-    <polyline points="${line}" fill="none" stroke="#e6defc" stroke-width="${R*1.9}" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="${line}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
-    ${P.map(([x,y],k)=>k<n?`<circle class="glow" style="animation-delay:-${k*.3}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R*1.25}" fill="#ffd66b" opacity=".35"/><path d="${starPath(R,R*.45,x,y)}" fill="#ffc93c" stroke="#f0a400" stroke-width="3" stroke-linejoin="round"/>`:`<path d="${starPath(R*.8,R*.36,x,y)}" fill="#fff" stroke="#cfc4f5" stroke-width="3" stroke-linejoin="round"/>`).join('')}
-    <circle cx="130" cy="385" r="96" fill="#ffd43b"/><circle cx="130" cy="385" r="88" fill="#cdeeff"/><image href="momo-face.png" x="42" y="297" width="176" height="176" clip-path="url(#cm)"/>
-    <image class="gbox" href="gift.png" x="735" y="40" width="250" height="250"/>
-    ${got?'<text x="960" y="70" font-size="64">🎉</text>':''}
+  const N=g.n,tall=innerHeight>innerWidth*1.1,Y=tall?{w:700,h:1000,m:[120,870],gb:[430,230,250],nm:[350,60],cv:u=>[210+290*u+150*Math.sin(u*Math.PI*2.4),800-370*u]}:{w:1000,h:540,m:[130,385],gb:[735,40,250],nm:[500,28],cv:u=>[250+560*u,440-190*u+75*Math.sin(u*Math.PI*2.2)]};const cv=Y.cv,S=Array.from({length:201},(_,i)=>cv(i/200)),L=[0];for(let i=1;i<S.length;i++)L.push(L[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));const P=Array.from({length:N},(_,k)=>{const d=L[200]*(N>1?k/(N-1):.5);let i=L.findIndex(v=>v>=d);return S[Math.max(0,i)]});const R=Math.max(16,Math.min(30,330/N));
+  const [mx,my]=Y.m,[gx,gy,gs]=Y.gb,at=got?[gx+gs*.5,gy-30]:n?[P[Math.min(n,N)-1][0],P[Math.min(n,N)-1][1]-R-58]:[mx,my-150];
+    $('gstage').innerHTML=`<svg class="road" viewBox="0 0 ${Y.w} ${Y.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="별자리 ${n}개 완성, 선물까지 ${Math.max(0,N-n)}개">
+    <defs><clipPath id="cm"><circle cx="${mx}" cy="${my}" r="88"/></clipPath><clipPath id="ck"><circle cx="${at[0]}" cy="${at[1]}" r="50"/></clipPath></defs>
+    <defs><radialGradient id="stn" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".6" stop-color="#e3dccd"/><stop offset="1" stop-color="#b9ae99"/></radialGradient>
+      <radialGradient id="stl" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e8c065"/></radialGradient></defs>
+    ${P.map(([x,y],k)=>{const sc=1.15-.35*(k/(N||1)),w=R*1.25*sc,h=w*.5,rot=((k*37)%13)-6,on=k<n;
+      return `<g transform="rotate(${rot} ${x.toFixed(0)} ${y.toFixed(0)})"><ellipse cx="${x.toFixed(0)}" cy="${(y+h*.45).toFixed(0)}" rx="${(w*1.05).toFixed(0)}" ry="${(h*.8).toFixed(0)}" fill="rgba(40,80,30,.22)"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${h.toFixed(0)}" fill="url(#${on?'stl':'stn'})"/><ellipse cx="${(x-w*.3).toFixed(0)}" cy="${(y-h*.35).toFixed(0)}" rx="${(w*.35).toFixed(0)}" ry="${(h*.22).toFixed(0)}" fill="#fff" opacity=".55"/></g>`+
+        (on?`<circle class="glow" style="animation-delay:-${k*.3}s" cx="${x.toFixed(0)}" cy="${(y-h*.9).toFixed(0)}" r="${(R*1.1*sc).toFixed(0)}" fill="#ffe066" opacity=".45"/><path d="${starPath(R*.95*sc,R*.43*sc,x,y-h*.9)}" fill="#ffc93c" stroke="#f0a400" stroke-width="3" stroke-linejoin="round"/>`
+            :`<path d="${starPath(R*.45*sc,R*.2*sc,x,y)}" fill="#fff" opacity=".6"/>`)}).join('')}
+    <circle cx="${mx}" cy="${my}" r="96" fill="#ffd43b"/><circle cx="${mx}" cy="${my}" r="88" fill="#cdeeff"/><image href="momo-face.png" x="${mx-88}" y="${my-88}" width="176" height="176" clip-path="url(#cm)"/>
+    <image class="gbox" href="gift.png" x="${gx}" y="${gy}" width="${gs}" height="${gs}"/>
+    ${got?`<text x="${gx+gs-30}" y="${gy+40}" font-size="64">🎉</text>`:''}
     <g class="me"${photo?'':' id="addph" style="cursor:pointer"'}><circle cx="${at[0]}" cy="${at[1]}" r="58" fill="#ff8cc6"/><circle cx="${at[0]}" cy="${at[1]}" r="50" fill="#fff1a8"/>
       ${photo?`<image href="${photo}" x="${at[0]-50}" y="${at[1]-50}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40">📷</text>`}</g>
-    <rect x="290" y="470" width="420" height="58" rx="29" fill="#ff8cc6"/><text x="500" y="510" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${esc(g.t)}</text>
+    <rect x="${Y.nm[0]-210}" y="${Y.nm[1]}" width="420" height="58" rx="29" fill="#ff8cc6" stroke="#fff" stroke-width="5"/><text x="${Y.nm[0]}" y="${Y.nm[1]+40}" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${esc(g.t)}</text>
   </svg>${ok?'<button id="claim">선물 받기!</button>':''}`;
 }
 // 모모: knit bunny friend (picture made from the real doll)
@@ -540,7 +543,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();
 const pg=$('pages'),dots=[...document.querySelectorAll('.dots button')];
 dots.forEach(b=>b.addEventListener('click',()=>pg.scrollTo({left:+b.dataset.p*pg.clientWidth,behavior:still()?'auto':'smooth'})));
 pg.addEventListener('scroll',()=>{const i=Math.round(pg.scrollLeft/pg.clientWidth);dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'page':'false')})},{passive:true});
-addEventListener('resize',()=>{const i=dots.findIndex(b=>b.classList.contains('on'));pg.scrollLeft=i*pg.clientWidth});
+addEventListener('resize',()=>{renderGifts();const i=dots.findIndex(b=>b.classList.contains('on'));pg.scrollLeft=i*pg.clientWidth});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
