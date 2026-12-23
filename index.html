@@ -118,14 +118,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .p2 .wkbox{display:flex;align-items:center;gap:16px;padding:min(10px,1.2vh) 16px}
 .p2 .wkbox h2{margin:0!important;white-space:nowrap}
 .p2 .wkbox .wk{flex:1}
-.p2 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;margin-top:min(14px,1.6vh)}
+.p2 .split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px;margin-top:min(14px,1.6vh)}
 .p2 .split .box{margin-top:0;min-height:0;display:flex;flex-direction:column}
-.p2 .side{gap:min(12px,1.4vh);overflow:hidden}
-.p2 .side .dy{flex:1;min-height:0;border-radius:22px;padding:min(12px,1.4vh) 14px;background:var(--c);border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:center;gap:min(6px,.5vh)}
-.p2 .side .dh{font:900 min(22px,2.8vh) "Noto Sans KR",sans-serif;color:#3b2a14}
-.p2 .side .dr{display:flex;align-items:center;gap:8px;font-weight:800;font-size:min(18px,2.3vh);color:#3b2a14;line-height:1.25}
-.p2 .side .dr em{font-style:normal;font-size:min(34px,4.3vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
-.p2 .side .ev{font-size:min(22px,2.8vh);font-weight:900;background:rgba(255,255,255,.7);border-radius:12px;padding:2px 10px;align-self:flex-start}
+.p2 .side{overflow:hidden;align-items:center;justify-content:center;text-align:center;gap:min(14px,1.6vh);background:#fff8d6}
+.p2 .side .dh{font:900 min(28px,3.4vh) "Noto Sans KR",sans-serif;color:#3b2a14}
+.p2 .side .big{display:flex;gap:14px;font-size:min(88px,10vh);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.p2 .side .ev{font-size:min(24px,3vh);font-weight:900;color:#3b2a14;background:#fff;border-radius:14px;padding:4px 14px}
+.p2 .side .soon{margin-top:min(10px,1.2vh);font-weight:800;color:#5f5680;font-size:min(18px,2.3vh)}
+.p2 .side .soon b{color:#3b2a14}
 .p2 .side .moon{font-size:min(26px,3.2vh);letter-spacing:-2px;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
 .p2 .cal{flex:1;min-height:0;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}
 .p2 .cal .d{min-height:0!important}
@@ -141,35 +141,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .p2 .st{display:block;height:min(48px,5vh);font-size:min(42px,4.4vh);line-height:min(48px,5vh);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .p2 .pt{display:block;height:min(48px,5vh);line-height:min(48px,5vh);color:#f0a400;font-size:17px;letter-spacing:-1px}
 .p2 .cal{gap:6px}
-.p2 .cal .h{font-weight:900;font-size:17px;color:#3b2a14;background:var(--c);border-radius:12px;padding:4px 0}
-.p2 .cal .d{position:relative;background:#f4f1ff;min-height:min(66px,8vh);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px 2px 2px}
+.p2 .cal .h{font-weight:900;font-size:17px;color:#6b6290;padding:4px 0}.p2 .cal .hw{color:#b3aecb}
+.p2 .cal .d{position:relative;background:#f7f6fb;min-height:min(66px,8vh);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px 2px 2px}
 .p2 .cal .d i{position:absolute;top:3px;left:7px;padding:0;font-size:15px;font-weight:900;color:#6b6290}
 .p2 .cal .full{background:#fff3b0}
 .p2 .cal .d .st{height:auto;font-size:min(32px,4.2vh);line-height:1}
 .p2 .cal .d .pt{height:auto;line-height:1;font-size:12px}
-.p2 .cal .we{background:#eceef4}.p2 .cal .we i{opacity:.55}
+.p2 .cal .we{background:transparent}.p2 .cal .we i{opacity:.55}
 .p2 .cal .x{background:transparent}
 .p2 .cal .t{outline:4px solid #ff5fa2;outline-offset:-2px}
 .p2 .total{color:#5f5680;font-size:18px;font-weight:700}.p2 .total b{color:#2b2140;font-size:26px}
-/* gift page: stars buy rewards the parents chose */
+/* gift page: one gift a month for finished constellations */
 .gchip{background:#fff;color:#2b2140;border:0;border-radius:14px;min-height:48px;padding:0 14px;font-weight:900;margin-right:8px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 header .hr{display:flex;align-items:center}
 .page.p3{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(76px,9vh)}
 .p3 h1{margin:4px 0 0}
-.bank{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:min(16px,2vh);background:#fff;color:#2b2140;border-radius:28px;padding:min(14px,1.6vh);box-shadow:0 8px 0 rgba(0,0,0,.12);font:900 min(26px,3.4vh) "Noto Sans KR",sans-serif}
-.bank b{font-size:min(54px,7vh);color:#f0a400;line-height:1}
-.bank .bs{font-size:min(48px,6vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;animation:sway 2.4s ease-in-out infinite;display:inline-block}
-#gifts{list-style:none;margin:min(16px,2vh) 0 0;padding:0;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-aspect-ratio:1/1){#gifts{grid-template-columns:1fr}}
-.gift{height:100%;background:#fff;color:#2b2140;border-radius:28px;padding:min(16px,1.8vh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(8px,1vh);box-shadow:0 8px 0 rgba(0,0,0,.12);border:5px solid #fff;text-align:center}
-@media (max-aspect-ratio:1/1){.gift{flex-direction:row;justify-content:flex-start;text-align:left}.gift .gt{flex:1}}
-.gift .ge{font-size:min(110px,14vh);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
-.gift .gn{font:900 min(26px,3.4vh)/1.25 "Noto Sans KR",sans-serif}
-.gift .bar{width:100%;height:min(22px,2.6vh);border-radius:99px;background:#efeaff;overflow:hidden;margin-top:4px}
-.gift .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffd43b,#ffa94d)}
-.gift .gc{font-weight:800;color:#6b6290;font-size:min(18px,2.2vh)}
-.gift.ready{border-color:#ffd43b;box-shadow:0 8px 0 #e0a100,0 0 28px 6px rgba(255,214,107,.7);animation:bump 1.6s ease-in-out infinite}
-.gift button{background:#ffd43b;color:#2b2140;border:0;border-radius:16px;min-height:50px;padding:0 20px;font-weight:900;font-size:min(20px,2.6vh);box-shadow:0 4px 0 #e0a100}
+.gstage{flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#fff;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
+.pals{display:flex;align-items:flex-end;justify-content:center;gap:min(24px,3vw)}
+.pals .mo{height:min(230px,24vh);transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite}
+.pals .kid{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:min(20px,2.4vh)}
+.pals .kid img,.pals .kid span{width:min(150px,16vh);height:min(150px,16vh);border-radius:50%;object-fit:cover;border:6px solid #ffd43b;background:#fff1a8;display:grid;place-items:center;font-size:min(90px,10vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.pals .gb{font-size:min(120px,14vh);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;animation:bump 1.8s ease-in-out infinite;margin-bottom:min(20px,2vh)}
+.gname{font:900 min(34px,4.2vh)/1.2 "Noto Sans KR",sans-serif}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:min(10px,1.2vh);max-width:min(900px,100%)}
+.slots i{font-style:normal;width:min(52px,6vh);height:min(52px,6vh);border-radius:50%;background:#efeaff;display:grid;place-items:center;font-size:min(34px,4vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.slots i.on{background:#fff1a8;box-shadow:0 0 0 3px #ffd43b}
+.gcount{font-weight:800;color:#6b6290;font-size:min(20px,2.4vh)}
+.gstage button{background:#ffd43b;color:#2b2140;border:0;border-radius:20px;min-height:60px;padding:0 30px;font-weight:900;font-size:min(26px,3.2vh);box-shadow:0 5px 0 #e0a100;animation:bump 1.4s ease-in-out infinite}
+.gstage.ready .mo{animation:jump .8s ease-in-out infinite}
 /* mood check after daycare */
 #mood{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.8);z-index:9;text-align:center;color:#fff;padding:20px}
 #mood.show{display:grid}
@@ -234,14 +233,12 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 </section>
 <section class="page p2" aria-label="달력">
 <header><div><h1>별자리 달력</h1><div class="sub">기록은 이 기기에 저장돼요</div></div></header>
-<section class="box wkbox"><h2>이번 주</h2><div class="wk" id="wk"></div></section>
-<div class="split"><section class="box calbox"><h2><span id="mt"></span><span class="nav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></span></h2><div class="cal" id="cal"></div><p class="total" id="total"></p></section>
+<div class="split"><section class="box calbox"><h2><span id="mt"></span><span class="nav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></span></h2><div class="cal" id="cal"></div></section>
 <section class="box side" id="side" aria-label="오늘과 내일"></section></div>
 </section>
 <section class="page p3" aria-label="선물">
-<header><div><h1>별 모아 선물 받기</h1></div></header>
-<div class="bank"><span class="bs" aria-hidden="true">⭐</span><b id="bal">0</b><span>개 모았어요</span></div>
-<ul id="gifts"></ul>
+<header><div><h1 id="gtitle">이번 달 선물</h1></div></header>
+<div class="gstage" id="gstage"></div>
 </section>
 </main>
 <nav class="dots" aria-label="화면"><button data-p="0" class="on" aria-label="오늘 화면">오늘</button><button data-p="1" aria-label="달력 화면">달력</button><button data-p="2" aria-label="선물 화면">선물</button></nav>
@@ -257,7 +254,7 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 
 <dialog id="dlg"><form id="form">
   <h3>미션</h3><p>별이 다섯 개라 미션도 다섯 개예요.</p><div id="rows"></div>
-  <h3>선물</h3><p>별을 몇 개 모으면 무엇을 줄지 정해 주세요. 그림은 이모지 한 개예요.</p><div id="grows"></div>
+  <h3>이번 달 선물</h3><p>한 달에 별자리를 몇 번 완성하면 무엇을 줄지 정해 주세요.</p><div class="row"><input id="ge" maxlength="4" style="flex:0 0 64px;text-align:center" aria-label="선물 그림"><input id="gt" maxlength="16" aria-label="선물 이름"><input id="gn" type="number" min="1" max="23" style="flex:0 0 80px" aria-label="완성 횟수"></div>
   <h3>특별한 날</h3><p>한 줄에 하나씩 적어요. 날짜: "12-25 🎄 크리스마스" · 매주: "수 🎨 미술"</p><textarea id="evs" rows="4" aria-label="특별한 날" style="width:100%;font:inherit;border-radius:14px;padding:10px;border:2px solid #d8d3ee"></textarea>
   <h3>이름</h3><p>이 기기에만 저장돼요.</p><div class="row"><input id="kid" maxlength="10" placeholder="예: 별이" aria-label="아이 이름"></div>
   <h3>사진</h3><p>별자리 가운데에 들어가요. 별을 이을수록 밝아져요. 이 기기에만 저장돼요.</p>
@@ -286,17 +283,15 @@ const weekend=d=>d.getDay()===0||d.getDay()===6;
 
 // everything lives on this device only
 const LS='byeoljari-v1';
-const GIFTS=[{e:'🍦',t:'아빠랑 아이스크림',n:10},{e:'🛝',t:'놀이터 30분 더',n:15},{e:'🏕️',t:'캠핑 간식 고르기',n:25}];
-let st={missions:DEF,days:{},rewards:GIFTS,spent:0,got:[],mood:{},events:'12-25 🎄 크리스마스',kid:'',city:'진천',lat:36.8553,lon:127.4356,force:'',wx:null};
+let st={missions:DEF,days:{},gift:{e:'🎁',t:'아빠랑 캠핑 간식 고르기',n:15},gotM:{},mood:{},events:'12-25 🎄 크리스마스',kid:'',city:'진천',lat:36.8553,lon:127.4356,force:'',wx:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
-// one star per mission done on a weekday; spent stars bought gifts
-const earned=()=>Object.entries(st.days).reduce((a,[k,v])=>{const [y,m,d]=k.split('-').map(Number);return a+(weekend(new Date(y,m-1,d))?0:Math.min(v.length,5))},0);
+// days this month with all five stars (weekdays only)
+const monthDone=ym=>Object.entries(st.days).filter(([k,v])=>{const [y,m,d]=k.split('-').map(Number);return k.startsWith(ym)&&!weekend(new Date(y,m-1,d))&&v.length>=5}).length;
 // special days: "MM-DD text", "YYYY-MM-DD text" or weekly "수 text"
 const evs=(d,datedOnly)=>st.events.split('\n').map(x=>x.trim()).flatMap(x=>{const m=x.match(/^(?:(\d{4})-)?(\d{1,2})-(\d{1,2})\s+(.+)$/);
   if(m)return (!m[1]||+m[1]===d.getFullYear())&&+m[2]===d.getMonth()+1&&+m[3]===d.getDate()?[esc(m[4])]:[];
   const w=x.match(/^([일월화수목금토])\s+(.+)$/);return !datedOnly&&w&&WD.indexOf(w[1])===d.getDay()?[esc(w[2])]:[]});
 const WXE={sunny:'☀️',cloudy:'☁️',rain:'☔',snow:'⛄'};
-const bal=()=>Math.max(0,earned()-st.spent);
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 let photo=localStorage.getItem(LS+'-photo')||'';
 let fresh=false,clipN=0; // animate the star that was just lit
@@ -351,35 +346,29 @@ function render(){
   $('today').innerHTML=off?`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`
    :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" style="--c:${TILE[i%6][0]};--c2:${TILE[i%6][1]};--d:${TILE[i%6][2]}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${PIC[m.i]?`<img src="icons/${m.i}.png" alt="" draggable="false">`:(ICONS[m.i]||ICONS.hand)[0]}</span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button></li>`}).join('')}</ul>`;
   const mark=m=>m>=5?'<span class="st">⭐</span>':m?`<b class="pt">${'★'.repeat(m)}</b>`:'<span class="st"></span>';
-  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
-  let w='';for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);w+=`<div class="${k===today?'now':''}" style="--c:${TILE[i][0]}">${mark((st.days[k]||[]).length)}<span>${WD[x.getDay()]}</span></div>`}
-  $('wk').innerHTML=w;
   const y=view.getFullYear(),mo=view.getMonth();
   $('mt').textContent=`${y}년 ${mo+1}월`;
   const lead=(new Date(y,mo,1).getDay()+6)%7,last=new Date(y,mo+1,0).getDate();
-  let c=['월','화','수','목','금','토','일'].map((h,i)=>`<div class="h" style="--c:${i<5?TILE[i][0]:'#d7ccff'}">${h}</div>`).join('')+'<div class="d x"></div>'.repeat(lead),mf=0;
+  let c=['월','화','수','목','금','토','일'].map((h,i)=>`<div class="h${i>4?' hw':''}">${h}</div>`).join('')+'<div class="d x"></div>'.repeat(lead),mf=0;
   for(let d=1;d<=last;d++){const x=new Date(y,mo,d),k=key(x),m=(st.days[k]||[]).length,t=k===today?' t':'';
     if(weekend(x)) c+=`<div class="d we${t}"><i>${d}</i></div>`;
     else{if(m>=5)mf++;const md=st.mood[k]!=null?`<span class="mo">${MOODS[st.mood[k]].e}</span>`:'';c+=`<div class="d${m>=5?' full':''}${t}"><i>${d}</i>${md}${k<=today&&m?mark(m):''}</div>`}}
   $('cal').innerHTML=c;
-  const n0=new Date(),n1=new Date(n0);n1.setDate(n0.getDate()+1);const dly=(st.wx&&st.wx.daily)||[];
-  const card=(lbl,d,i,col,extra)=>{const w=dly[i],ev=evs(d);return `<div class="dy" style="--c:${col}"><div class="dh">${lbl} · ${d.getDate()}일 ${WD[d.getDay()]}요일</div>`+
-    (w?`<div class="dr"><em>${WXE[w[0]]}</em>${w[2]}° ~ ${w[1]}°</div>`:'')+
-    `<div class="dr"><em>${weekend(d)?'🏠':'🏫'}</em>${weekend(d)?'집에서 쉬는 날':'어린이집 가는 날'}</div>`+ev.map(e=>`<div class="dr ev">${e}</div>`).join('')+extra+'</div>'};
-  const tn=(st.days[today]||[]).length,tm=st.mood[today];
-  let nx='';for(let i=2;i<=60&&!nx;i++){const d=new Date(n0);d.setDate(n0.getDate()+i);const e=evs(d,true);if(e.length)nx=`<div class="dy" style="--c:#e5dbff"><div class="dh">${i}밤 자면</div><div class="moon">${'🌙'.repeat(Math.min(i,7))}${i>7?'…':''}</div><div class="dr ev">${e[0]}</div></div>`}
-  $('side').innerHTML=card('오늘',n0,0,'#fff1a8',`<div class="dr"><em>⭐</em>별 ${Math.min(tn,5)} / 5${tm!=null?` · <em>${MOODS[tm].e}</em>`:''}</div>`)+card('내일',n1,1,'#c4f7e3','')+nx;
-  let all=0;for(const k in st.days){const [a,b,d]=k.split('-').map(Number);if(!weekend(new Date(a,b-1,d))&&st.days[k].length>=5)all++}
+  const n1=new Date();n1.setDate(n1.getDate()+1);const w1=((st.wx&&st.wx.daily)||[])[1],ev=evs(n1);
+  let nx='';for(let i=2;i<=60&&!nx;i++){const d=new Date();d.setDate(d.getDate()+i);const e=evs(d,true);if(e.length)nx=`<div class="soon"><div class="moon">${'🌙'.repeat(Math.min(i,7))}${i>7?'…':''}</div><b>${i}밤 자면</b> ${e[0]}</div>`}
+  $('side').innerHTML=`<div class="dh">내일은 ${WD[n1.getDay()]}요일</div><div class="big">${w1?`<span>${WXE[w1[0]]}</span>`:''}<span>${weekend(n1)?'🏠':'🏫'}</span></div>`+ev.map(e=>`<div class="ev">${e}</div>`).join('')+nx;
   renderGifts();
-  $('total').innerHTML=`이번 달 ⭐ <b>${mf}</b>개 · 지금까지 ⭐ <b>${all}</b>개`;
 }
 
 function renderGifts(){
-  const b=bal(),next=st.rewards.filter(g=>g.n>0).sort((a,c)=>a.n-c.n).find(g=>g.n>b)||st.rewards[0];
-  $('bal').textContent=b;
-  $('gchip').textContent=st.rewards.some(g=>g.n>0&&b>=g.n)?'🎁 선물 받을 수 있어!':`🎁 ⭐${b}/${next.n}`;
-  $('gifts').innerHTML=st.rewards.map((g,i)=>{const ok=g.n>0&&b>=g.n,pc=g.n?Math.min(100,b/g.n*100):0;
-    return `<li><div class="gift${ok?' ready':''}"><span class="ge" aria-hidden="true">${esc(g.e)}</span><div class="gt"><div class="gn">${esc(g.t)}</div><div class="bar"><i style="width:${pc}%"></i></div><div class="gc">⭐ ${Math.min(b,g.n)} / ${g.n}</div></div>${ok?`<button data-g="${i}">선물 받기!</button>`:''}</div></li>`}).join('');
+  const ym=today.slice(0,7),g=st.gift,n=monthDone(ym),got=!!st.gotM[ym],ok=n>=g.n&&!got;
+  $('gtitle').textContent=`${+ym.slice(5)}월 선물`;
+  $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
+  $('gstage').className='gstage'+(ok?' ready':'');
+  $('gstage').innerHTML=`<div class="pals"><img class="mo" src="momo-yay.png" alt="모모"><span class="gb" aria-hidden="true">${got?'🎉':esc(g.e)}</span><div class="kid">${photo?`<img src="${photo}" alt="">`:'<span>🧒</span>'}${esc(st.kid)}</div></div>
+    <div class="gname">${esc(g.t)}</div>
+    <div class="slots" aria-label="별자리 ${n}개 완성">${Array.from({length:g.n},(_,i)=>`<i class="${i<n?'on':''}">${i<n?'⭐':''}</i>`).join('')}</div>
+    ${got?'<div class="gcount">이번 달 선물을 받았어요! 다음 달에 또 만나요</div>':ok?'<button id="claim">선물 받기!</button>':`<div class="gcount">별자리를 ${g.n-Math.min(n,g.n)}번 더 완성하면 선물!</div>`}`;
 }
 // 모모: knit bunny friend (picture made from the real doll)
 const momoImg=cls=>`<img class="${cls}" src="momo.png" alt="" draggable="false">`;
@@ -478,7 +467,7 @@ const opts=Object.keys(ICONS).map(k=>`<option value="${k}">${ICONS[k][0]} ${LABE
 $('edit').addEventListener('click',()=>{
   $('rows').innerHTML=st.missions.map((m,i)=>`<div class="row"><select id="mi${i}" aria-label="${i+1}번 그림">${opts}</select><input id="mt${i}" maxlength="14" aria-label="${i+1}번 미션" value="${esc(m.t)}"></div>`).join('');
   st.missions.forEach((m,i)=>$('mi'+i).value=m.i);
-  $('grows').innerHTML=st.rewards.map((g,i)=>`<div class="row"><input id="ge${i}" maxlength="4" style="flex:0 0 64px;text-align:center" aria-label="${i+1}번 선물 그림" value="${esc(g.e)}"><input id="gt${i}" maxlength="16" aria-label="${i+1}번 선물" value="${esc(g.t)}"><input id="gn${i}" type="number" min="1" max="200" style="flex:0 0 80px" aria-label="${i+1}번 별 개수" value="${g.n}"></div>`).join('');
+  $('ge').value=st.gift.e;$('gt').value=st.gift.t;$('gn').value=st.gift.n;
   $('evs').value=st.events;
   $('kid').value=st.kid;$('city').value=st.city;$('force').value=st.force;$('photo-prev').src=photo||'icon-192.png';$('photo').value='';
   $('dlg').showModal();
@@ -495,7 +484,7 @@ $('nophoto').addEventListener('click',()=>{photo='';localStorage.removeItem(LS+'
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
   st.missions=st.missions.map((m,i)=>({t:$('mt'+i).value.trim()||m.t,i:$('mi'+i).value}));
-  st.rewards=st.rewards.map((g,i)=>({e:$('ge'+i).value.trim()||g.e,t:$('gt'+i).value.trim()||g.t,n:Math.max(1,Math.min(200,parseInt($('gn'+i).value,10)||g.n))}));
+  st.gift={e:$('ge').value.trim()||st.gift.e,t:$('gt').value.trim()||st.gift.t,n:Math.max(1,Math.min(23,parseInt($('gn').value,10)||st.gift.n))};
   st.events=$('evs').value.trim();
   st.kid=$('kid').value.trim();st.force=$('force').value;
   const city=$('city').value.trim()||st.city,moved=city!==st.city;st.city=city;
@@ -519,9 +508,9 @@ async function findCity(name){
 $('momo').innerHTML=momoImg('mimg');$('pmomo').innerHTML='<img class="yay" src="momo-yay.png" alt="" draggable="false"><i>✨</i><i>⭐</i><i>✨</i><i>💫</i>';
 // gifts: a parent confirms, then the stars are spent
 $('gchip').addEventListener('click',()=>pg.scrollTo({left:2*pg.clientWidth,behavior:still()?'auto':'smooth'}));
-$('gifts').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=st.rewards[+b.dataset.g];
-  if(bal()<g.n||!confirm(`엄마 아빠 확인: "${g.t}" 선물을 주고 별 ${g.n}개를 쓸까요?`))return;
-  st.spent+=g.n;st.got.push({k:today,t:g.t,n:g.n});save();chime(true);confetti();render()});
+$('gstage').addEventListener('click',e=>{if(!e.target.closest('#claim'))return;const ym=today.slice(0,7);
+  if(monthDone(ym)<st.gift.n||st.gotM[ym]||!confirm(`엄마 아빠 확인: "${st.gift.t}" 선물을 줄까요?`))return;
+  st.gotM[ym]=1;save();chime(true);confetti();render()});
 // mood: once a weekday afternoon, after daycare
 $('faces').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" style="--c:${m.c}"><b>${m.e}</b>${m.t}</button>`).join('');
 const askMood=()=>{const n=new Date();if(weekend(n)||n.getHours()<13||st.mood[key(n)]!=null||$('party').classList.contains('show'))return;$('mood').classList.add('show')};
@@ -533,7 +522,7 @@ $('momo').addEventListener('click',()=>{const now=Date.now(),again=now-lastPoke<
   momoVO([weekend(new Date())?VO.weekend[0]:again?VO.tickle[0]:pick(VO.hello)])});
 addEventListener('pointerdown',()=>{ac();preload()},{once:true});
 console.assert(call('지우')==='지우야'&&call('하은')==='하은아','vocative');
-{const keep=st.days;st.days={'2026-12-21':[0,1,2,3,4,5],'2026-12-22':[0,1],'2026-12-26':[0,1,2]};console.assert(earned()===7,'stars: weekdays only, max 5 a day');st.days=keep}
+{const keep=st.days;st.days={'2026-12-21':[0,1,2,3,4],'2026-12-22':[0,1],'2026-12-26':[0,1,2,3,4],'2026-11-30':[0,1,2,3,4]};console.assert(monthDone('2026-12')===1,'month gift: full weekdays of this month only');st.days=keep}
 {const keep=st.events;st.events='12-25 🎄 성탄\n수 🎨 미술\n2025-12-25 옛날';const x=new Date(2026,11,25),y=new Date(2026,11,23);console.assert(evs(x).join()==='🎄 성탄'&&evs(y).join()==='🎨 미술'&&evs(y,true).length===0,'special days');st.events=keep}
 console.assert(kindOf(0)==='sunny'&&kindOf(3)==='cloudy'&&kindOf(61)==='rain'&&kindOf(73)==='snow'&&kindOf(95)==='rain','weather map');
 render();weather();askMood();
