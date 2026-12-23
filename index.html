@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .m::after{content:"";position:absolute;left:14%;top:7%;width:34%;height:12%;border-radius:99px;background:rgba(255,255,255,.55);pointer-events:none}
 .m:active{transform:translateY(7px);box-shadow:0 2px 0 var(--d),0 4px 8px rgba(0,0,0,.18)}
 .m .ic{position:relative;font-size:clamp(58px,min(8.5vw,12vh),110px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.m .ic small{position:absolute;right:-.3em;bottom:-.15em;font-size:.48em}
+.m .ic img{display:block;height:1.6em;width:auto;max-width:1.9em;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.15))}
 .m .lb{background:rgba(255,255,255,.75);border-radius:99px;padding:2px 12px}
 .m .stamp{position:absolute;top:-14px;right:-14px;width:56px;height:56px;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .m.on{border-color:#ffe066;box-shadow:0 9px 0 var(--d),0 0 0 4px #fff3b0,0 0 26px 6px rgba(255,214,107,.75)}
@@ -195,6 +195,8 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 <script>
 {
 // pictures a 5-year-old can read: big emoji + small hint
+// 3D pictures for the five daily missions; other missions keep their emoji
+const PIC={hand:1,bag:1,shirt:1,sock:1,shoe:1};
 const ICONS={hand:['🙌','🫧'],bag:['🎒','🪝'],shirt:['👕','🪝'],sock:['🧦','🧺'],shoe:['👟','✨'],teeth:['🪥','🦷'],cup:['🥛',''],book:['📚',''],toy:['🧸','📦'],potty:['🚽',''],bath:['🛁','🫧'],snack:['🍎','']};
 // candy colors a 6-year-old likes: [main, highlight, 3D edge]
 const TILE=[['#ffd43b','#fff1a8','#e0a100'],['#ff8cc6','#ffd0e8','#d9549a'],['#55e0b0','#c4f7e3','#1fa67a'],['#5bc0ff','#cdeeff','#2385cc'],['#ffa94d','#ffe0bf','#d9731c'],['#b197fc','#e5dbff','#7a5ae0']];
@@ -263,7 +265,7 @@ function render(){
   $('ring').classList.toggle('full',n>=5);
   if(Date.now()>talkUntil) $('cnt').innerHTML=off?'주말엔 별도 쉬어요':n>=5?'별자리 <b>완성!</b>':n?`별 <b>${n}</b>개 연결 · ${5-n}개 남았어요`:'첫 번째 별을 켜 볼까요?';
   $('today').innerHTML=off?`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`
-   :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" style="--c:${TILE[i%6][0]};--c2:${TILE[i%6][1]};--d:${TILE[i%6][2]}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${(ICONS[m.i]||ICONS.hand)[0]}<small>${(ICONS[m.i]||ICONS.hand)[1]}</small></span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button></li>`}).join('')}</ul>`;
+   :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" style="--c:${TILE[i%6][0]};--c2:${TILE[i%6][1]};--d:${TILE[i%6][2]}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${PIC[m.i]?`<img src="icons/${m.i}.png" alt="" draggable="false">`:(ICONS[m.i]||ICONS.hand)[0]}</span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button></li>`}).join('')}</ul>`;
   const mark=m=>m>=5?'<span class="st">⭐</span>':m?`<b class="pt">${'★'.repeat(m)}</b>`:'<span class="st"></span>';
   const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
   let w='';for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);w+=`<div class="${k===today?'now':''}" style="--c:${TILE[i][0]}">${mark((st.days[k]||[]).length)}<span>${WD[x.getDay()]}</span></div>`}
