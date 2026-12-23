@@ -1,6 +1,6 @@
 // network first, fall back to cache so the app opens offline
-const C='byeoljari-v31';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','momo.png','momo-yay.png','momo-face.png','gift.png','meadow.jpg','meadow-tall.jpg','icons/hand.png','icons/bag.png','icons/shirt.png','icons/sock.png','icons/shoe.png'])));self.skipWaiting()});
+const C='byeoljari-v32';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','momo.png','momo-yay.png','momo-face.png','themes.js','memories.js','bedtime.js','gift.png','meadow.jpg','meadow-tall.jpg','icons/hand.png','icons/bag.png','icons/shirt.png','icons/sock.png','icons/shoe.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
