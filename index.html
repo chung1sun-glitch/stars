@@ -558,9 +558,9 @@ $('gstage').addEventListener('click',e=>{if(e.target.closest('#addph'))return $(
 $('rok').addEventListener('click',()=>{$('reveal').className='';render()});
 // mood: once a weekday afternoon, after daycare
 $('faces').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" style="--c:${m.c}"><b>${m.e}</b>${m.t}</button>`).join('');
-const askMood=()=>{const n=new Date();if(weekend(n)||n.getHours()<13||st.mood[key(n)]!=null||$('party').classList.contains('show'))return;$('mood').classList.add('show')};
+const askMood=()=>{const n=new Date();if(weekend(n)||n.getHours()<13||st.mood[key(n)]!=null||$('party').classList.contains('show'))return;$('mood').classList.add('show');if(AC&&AC.state==='running')playClips(['moru/q0'])};
 $('faces').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=MOODS[+b.dataset.m];
-  st.mood[today]=+b.dataset.m;save();$('mood').classList.remove('show');render();chime(false);momoTalk(m.q)});
+  st.mood[today]=+b.dataset.m;save();$('mood').classList.remove('show');render();momoVO([[['moru/q'+(+b.dataset.m+1)],m.q]])});
 $('later').addEventListener('click',()=>$('mood').classList.remove('show'));
 let lastPoke=0;
 $('momo').addEventListener('click',()=>{const now=Date.now(),again=now-lastPoke<12000;lastPoke=now;
