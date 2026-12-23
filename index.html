@@ -97,6 +97,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .cal .t{outline:2px solid var(--lit)}
 .total{margin:12px 0 0;color:var(--sub)}
 .total b{color:var(--ink);font-size:20px}
+/* calendar page: solid, bright, sticker-style for a 6-year-old */
+.p2 .box{background:#fff;color:#2b2140;border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.p2 .box h2{font-size:26px;color:#2b2140}
+.p2 .nav button{background:#ffe066;color:#2b2140;min-width:52px;min-height:52px;font-size:28px;border-radius:16px;box-shadow:0 4px 0 #e0a100}
+.p2 .wk{gap:10px}
+.p2 .wk>div{background:var(--c);border-radius:22px;padding:10px 4px 8px;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.p2 .wk .now{border-color:#ff5fa2;transform:scale(1.07)}
+.p2 .wk span{color:#3b2a14;font-weight:900;font-size:20px}
+.p2 .st{display:block;height:48px;font-size:42px;line-height:48px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.p2 .pt{display:block;height:48px;line-height:48px;color:#f0a400;font-size:17px;letter-spacing:-1px}
+.p2 .cal{gap:6px}
+.p2 .cal .h{font-weight:900;font-size:17px;color:#3b2a14;background:var(--c);border-radius:12px;padding:4px 0}
+.p2 .cal .d{position:relative;background:#f4f1ff;min-height:min(66px,8vh);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px 2px 2px}
+.p2 .cal .d i{position:absolute;top:3px;left:7px;padding:0;font-size:15px;font-weight:900;color:#6b6290}
+.p2 .cal .full{background:#fff3b0}
+.p2 .cal .d .st{height:auto;font-size:min(32px,4.2vh);line-height:1}
+.p2 .cal .d .pt{height:auto;line-height:1;font-size:12px}
+.p2 .cal .we{background:#eceef4}.p2 .cal .we i{opacity:.55}
+.p2 .cal .x{background:transparent}
+.p2 .cal .t{outline:4px solid #ff5fa2;outline-offset:-2px}
+.p2 .total{color:#5f5680;font-size:18px;font-weight:700}.p2 .total b{color:#2b2140;font-size:26px}
 .note{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}
 #party{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.85);z-index:9;text-align:center;color:#fff;padding:20px;--lit:var(--gold);--line:rgba(255,255,255,.3);--dot:#fff;--ring:transparent}
 #party.show{display:grid}
@@ -208,7 +229,6 @@ function constellation(n,anim){
   const stars=ORD.slice(0,5).map((k,i)=>{const on=i<n,[x,y]=pts[k],nw=anim&&i===n-1;return (on?`<circle class="glow" style="animation-delay:-${i*.5}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="var(--lit)" opacity=".22"/>`:'')+`<path ${nw?'class="new"':''} d="${starPath(on?13:8,on?5.5:3.4,x,y)}" fill="${on?lit:'var(--dot)'}"/>`}).join('');
   return ring+pic+lines+stars;
 }
-const tiny=n=>`<svg viewBox="-12 -12 24 24" role="img" aria-label="별 ${n}개"><path d="${starPath(11,4.6)}" fill="${n?'var(--lit)':'var(--ring)'}" opacity="${n>=5||!n?1:.25+n*.12}"/></svg>`;
 
 // sky background: day/night x weather
 function sky(){
@@ -244,19 +264,20 @@ function render(){
   if(Date.now()>talkUntil) $('cnt').innerHTML=off?'주말엔 별도 쉬어요':n>=5?'별자리 <b>완성!</b>':n?`별 <b>${n}</b>개 연결 · ${5-n}개 남았어요`:'첫 번째 별을 켜 볼까요?';
   $('today').innerHTML=off?`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`
    :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" style="--c:${TILE[i%6][0]};--c2:${TILE[i%6][1]};--d:${TILE[i%6][2]}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${(ICONS[m.i]||ICONS.hand)[0]}<small>${(ICONS[m.i]||ICONS.hand)[1]}</small></span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button></li>`}).join('')}</ul>`;
+  const mark=m=>m>=5?'<span class="st">⭐</span>':m?`<b class="pt">${'★'.repeat(m)}</b>`:'<span class="st"></span>';
   const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
-  let w='';for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);w+=`<div class="${k===today?'now':''}">${tiny((st.days[k]||[]).length)}<span>${WD[x.getDay()]}</span></div>`}
+  let w='';for(let i=0;i<5;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=key(x);w+=`<div class="${k===today?'now':''}" style="--c:${TILE[i][0]}">${mark((st.days[k]||[]).length)}<span>${WD[x.getDay()]}</span></div>`}
   $('wk').innerHTML=w;
   const y=view.getFullYear(),mo=view.getMonth();
   $('mt').textContent=`${y}년 ${mo+1}월`;
   const lead=(new Date(y,mo,1).getDay()+6)%7,last=new Date(y,mo+1,0).getDate();
-  let c=['월','화','수','목','금','토','일'].map(h=>`<div class="h">${h}</div>`).join('')+'<div class="d x"></div>'.repeat(lead),mf=0;
+  let c=['월','화','수','목','금','토','일'].map((h,i)=>`<div class="h" style="--c:${i<5?TILE[i][0]:'#d7ccff'}">${h}</div>`).join('')+'<div class="d x"></div>'.repeat(lead),mf=0;
   for(let d=1;d<=last;d++){const x=new Date(y,mo,d),k=key(x),m=(st.days[k]||[]).length,t=k===today?' t':'';
     if(weekend(x)) c+=`<div class="d we${t}"><i>${d}</i></div>`;
-    else{if(m>=5)mf++;c+=`<div class="d${t}"><i>${d}</i>${k<=today?tiny(m):''}</div>`}}
+    else{if(m>=5)mf++;c+=`<div class="d${m>=5?' full':''}${t}"><i>${d}</i>${k<=today&&m?mark(m):''}</div>`}}
   $('cal').innerHTML=c;
   let all=0;for(const k in st.days){const [a,b,d]=k.split('-').map(Number);if(!weekend(new Date(a,b-1,d))&&st.days[k].length>=5)all++}
-  $('total').innerHTML=`이번 달 완성한 별자리 <b>${mf}</b>개 · 지금까지 <b>${all}</b>개`;
+  $('total').innerHTML=`이번 달 ⭐ <b>${mf}</b>개 · 지금까지 ⭐ <b>${all}</b>개`;
 }
 
 // 모모: knit bunny friend (picture made from the real doll)
