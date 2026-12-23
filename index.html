@@ -156,26 +156,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 header .hr{display:flex;align-items:center}
 .page.p3{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(76px,9vh)}
 .p3 h1{margin:4px 0 0}
-.gstage{flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#fff;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
-.pals{display:flex;align-items:center;justify-content:center;gap:min(28px,3vw)}
-.pals .fc{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:min(22px,2.6vh);color:#3b2a14}
-.pals .fc:first-child{transform:rotate(-6deg)}.pals .fc:last-child{transform:rotate(6deg)}
-.pals .ph{width:min(190px,21vh);height:min(190px,21vh);border-radius:50%;object-fit:cover;border:7px solid #fff;box-shadow:0 0 0 5px #ffd43b,0 8px 18px rgba(0,0,0,.15);animation:sway 2.6s ease-in-out infinite;transform-origin:50% 100%}
-.pals .mf{background:#cdeeff}
-.pals .fc:last-child .ph{animation-delay:1.3s}
-.pals .nop{background:#fff1a8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(52px,6vh);color:#6b6290;animation:none}
-.pals .nop small{font-size:min(16px,2vh);font-weight:900}
-.box3{position:relative;display:grid;place-items:center;width:min(380px,38vh);aspect-ratio:1;background:radial-gradient(circle,#fff3b0 0%,#fff8d6 45%,rgba(255,255,255,0) 70%);border-radius:50%}
-.box3 img{width:82%;height:auto;animation:bump 1.8s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.12))}
-.box3 .yay{position:absolute;top:0;right:4%;font-size:min(60px,7vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
-.gstage.ready .box3 img{animation:jump .8s ease-in-out infinite}
-.gstage.ready .ph{animation:jump .8s ease-in-out infinite}
-.gname{font:900 min(34px,4.2vh)/1.2 "Noto Sans KR",sans-serif}
-.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:min(10px,1.2vh);max-width:min(900px,100%)}
-.slots i{font-style:normal;width:min(52px,6vh);height:min(52px,6vh);border-radius:50%;background:#efeaff;display:grid;place-items:center;font-size:min(34px,4vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
-.slots i.on{background:#fff1a8;box-shadow:0 0 0 3px #ffd43b}
+.gstage{position:relative;flex:1;min-height:0;margin-top:min(14px,1.6vh);background:#fff;color:#2b2140;border-radius:32px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(16px,2vh);padding:min(20px,2.4vh)}
+.road{width:100%;height:100%;min-height:0;flex:1;overflow:visible;font-family:"Noto Sans KR",sans-serif}
+.road .me{animation:hop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.road .gbox{transform-box:fill-box;transform-origin:50% 100%;animation:bump 2s ease-in-out infinite}
+.gstage.ready .road .gbox,.gstage.ready .road .me{animation:jump .8s ease-in-out infinite}
 .gcount{font-weight:800;color:#6b6290;font-size:min(20px,2.4vh)}
-.gstage button{background:#ffd43b;color:#2b2140;border:0;border-radius:20px;min-height:60px;padding:0 30px;font-weight:900;font-size:min(26px,3.2vh);box-shadow:0 5px 0 #e0a100;animation:bump 1.4s ease-in-out infinite}
+.gstage button{position:absolute;right:6%;top:58%;background:#ffd43b;color:#2b2140;border:0;border-radius:20px;min-height:60px;padding:0 30px;font-weight:900;font-size:min(26px,3.2vh);box-shadow:0 5px 0 #e0a100;animation:bump 1.4s ease-in-out infinite}
 .gstage.ready .mo{animation:jump .8s ease-in-out infinite}
 /* mood check after daycare */
 #mood{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.8);z-index:9;text-align:center;color:#fff;padding:20px}
@@ -373,12 +361,22 @@ function renderGifts(){
   $('gtitle').textContent=`${+ym.slice(5)}월 선물`;
   $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
   $('gstage').className='gstage'+(ok?' ready':'');
-  $('gstage').innerHTML=`<div class="pals"><div class="fc"><img class="ph mf" src="momo-face.png" alt=""><b>모모</b></div>
-    <div class="box3"><img src="gift.png" alt="선물">${got?'<span class="yay">🎉</span>':''}</div>
-    <div class="fc">${photo?`<img class="ph" src="${photo}" alt="">`:'<button type="button" class="ph nop" id="addph">📷<small>사진 넣기</small></button>'}<b>${esc(st.kid)||'나'}</b></div></div>
-    <div class="gname">${g.e==="🎁"?"":esc(g.e)+" "}${esc(g.t)}</div>
-    <div class="slots" aria-label="별자리 ${n}개 완성">${Array.from({length:g.n},(_,i)=>`<i class="${i<n?'on':''}">${i<n?'⭐':''}</i>`).join('')}</div>
-    ${got?'<div class="gcount">이번 달 선물을 받았어요! 다음 달에 또 만나요</div>':ok?'<button id="claim">선물 받기!</button>':`<div class="gcount">별자리를 ${g.n-Math.min(n,g.n)}번 더 완성하면 선물!</div>`}`;
+  // star road: Momo (start) -> one star per finished day -> gift; the child's photo stands on the last lit star
+  const N=g.n,pt=k=>{const t=N>1?k/(N-1):.5;return [255+t*555,360-t*150+55*Math.sin(t*Math.PI*2.5)]},P=Array.from({length:N},(_,k)=>pt(k)),R=Math.max(16,Math.min(30,330/N));
+  const at=got?[860,120]:n?[P[Math.min(n,N)-1][0],P[Math.min(n,N)-1][1]-R-58]:[130,250];
+  const line=[[130,385],...P,[860,215]].map(q=>q.map(v=>v.toFixed(0)).join(',')).join(' ');
+  $('gstage').innerHTML=`<svg class="road" viewBox="0 0 1000 540" role="img" aria-label="별자리 ${n}개 완성, 선물까지 ${Math.max(0,N-n)}개">
+    <defs><clipPath id="cm"><circle cx="130" cy="385" r="88"/></clipPath><clipPath id="ck"><circle cx="${at[0]}" cy="${at[1]}" r="50"/></clipPath></defs>
+    <polyline points="${line}" fill="none" stroke="#e6defc" stroke-width="${R*1.9}" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="${line}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+    ${P.map(([x,y],k)=>k<n?`<circle class="glow" style="animation-delay:-${k*.3}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R*1.25}" fill="#ffd66b" opacity=".35"/><path d="${starPath(R,R*.45,x,y)}" fill="#ffc93c" stroke="#f0a400" stroke-width="3" stroke-linejoin="round"/>`:`<path d="${starPath(R*.8,R*.36,x,y)}" fill="#fff" stroke="#cfc4f5" stroke-width="3" stroke-linejoin="round"/>`).join('')}
+    <circle cx="130" cy="385" r="96" fill="#ffd43b"/><circle cx="130" cy="385" r="88" fill="#cdeeff"/><image href="momo-face.png" x="42" y="297" width="176" height="176" clip-path="url(#cm)"/>
+    <image class="gbox" href="gift.png" x="735" y="40" width="250" height="250"/>
+    ${got?'<text x="960" y="70" font-size="64">🎉</text>':''}
+    <g class="me"${photo?'':' id="addph" style="cursor:pointer"'}><circle cx="${at[0]}" cy="${at[1]}" r="58" fill="#ff8cc6"/><circle cx="${at[0]}" cy="${at[1]}" r="50" fill="#fff1a8"/>
+      ${photo?`<image href="${photo}" x="${at[0]-50}" y="${at[1]-50}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40">📷</text>`}</g>
+    <rect x="290" y="470" width="420" height="58" rx="29" fill="#ff8cc6"/><text x="500" y="510" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${esc(g.t)}</text>
+  </svg>${ok?'<button id="claim">선물 받기!</button>':''}`;
 }
 // 모모: knit bunny friend (picture made from the real doll)
 const momoImg=cls=>`<img class="${cls}" src="momo.png" alt="" draggable="false">`;
