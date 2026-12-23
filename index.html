@@ -53,7 +53,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* December: the Hangul tree plays behind everything */
 #tree{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.6) saturate(1.1);background:#040812;z-index:-1;pointer-events:none}
 /* landscape: the whole tree stands on the left, behind the see-through constellation, edges fading into the night */
-@media (orientation:landscape){body:has(#tree:not([hidden])){background:#040812}#tree{object-fit:contain;object-position:0 100%;filter:brightness(.8) saturate(1.1);background:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%);mask-image:linear-gradient(90deg,#000 0,#000 24%,transparent 40%)}}
+/* one night sky: the page takes the video's own colors, the app's star layer steps aside */
+body.xmas{background:linear-gradient(#040812,#050e1b 60%,#08122a) fixed}
+body.xmas #sky{display:none}
+/* landscape: whole tree on the left; 'screen' drops the video's dark sky so only the lights show, and the edges melt away */
+@media (orientation:landscape){#tree{inset:auto 0 0 0;right:auto;height:100%;width:calc(100dvh*9/16);object-fit:cover;filter:brightness(.85) saturate(1.1);background:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 52%,#000 55%,transparent 100%)}}
 #ring{width:min(80vw,46vh,440px);height:auto;overflow:visible}
 @media (orientation:landscape){#ring{width:min(38vw,43vh,500px)}}
 #ring.full{filter:drop-shadow(0 0 18px rgba(255,214,107,.55))}
@@ -336,7 +340,7 @@ function constellation(n,anim){
 const XMAS=new Date().getMonth()===11;
 function sky(){
   let [tod,kind]=(st.force||((st.wx?st.wx.tod:'day')+' '+(st.wx?st.wx.kind:'sunny'))).split(' ');if(XMAS)tod='night';
-  document.body.className=tod+' '+kind;
+  document.body.className=tod+' '+kind+(XMAS?' xmas':'');
   const night=tod==='night';
   document.querySelector('meta[name=theme-color]').content=night?'#0a0f2a':'#dcebff';
   let s='<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">';
