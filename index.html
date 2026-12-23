@@ -227,8 +227,27 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .acts .no{background:none;border:2px solid #0f1a3a;border-radius:16px;min-height:54px;padding:0 22px;font-weight:700;color:#0f1a3a}
 /* settings needs a 1.5s press so a child can't open it by accident */
-.gear .hold{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffb703}
-.gear.holding .hold{width:100%;transition:width 1.5s linear}
+.hb{position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.hb .hold{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffb703}
+.hb.holding .hold{width:100%;transition:width 1.5s linear}
+#memo{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.82);z-index:9;padding:20px}
+#memo.show{display:grid}
+#memo .mc{background:#fff;border-radius:28px;padding:26px 24px 18px;text-align:center;width:min(92vw,520px);color:#3b2a14;font-weight:800}
+#memo.view .mc{background:none;color:#fff}
+#memo .ask,#memo .view{display:none}#memo.ask .ask,#memo.view .view{display:block}
+#memo .ask p{font-size:min(26px,3.4vh);margin:4px 0 18px}
+.mbtn{position:relative;display:inline-block;padding:14px 24px;border-radius:99px;background:#ffd43b;font-size:min(22px,3vh);margin:6px;cursor:pointer;box-shadow:0 5px 0 #e0a800}
+.mbtn.alt{background:#e9e4ff;box-shadow:0 5px 0 #b9aef5}
+.mbtn input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pol{position:relative;background:#fff;padding:14px 14px 0;box-shadow:0 12px 34px rgba(0,0,0,.45);transform:rotate(-2.5deg);margin:10px auto 18px;width:min(78vw,52vh,420px)}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.pol p{margin:0;padding:12px 0 16px;font-size:min(22px,3vh);color:#5f5680}
+.pol .ps{position:absolute;font-size:36px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.pol .s1{top:-18px;left:-16px}.pol .s2{top:-12px;right:-12px;font-size:26px}.pol .s3{bottom:34px;right:-18px}
+#memo .tools{display:flex;gap:12px;justify-content:center}
+#memo .tools button,#mclose{padding:10px 20px;border-radius:99px;border:0;background:#eef1f8;color:#3b2a14;font:inherit;font-size:17px}
+#mclose{margin-top:12px;background:#ffd43b}
+#mhint{min-height:1.4em;color:#8a83a8;font-size:15px;margin:10px 0 0}#memo.view #mhint{color:#ffe9a8}
 /* motion */
 .tw{animation:tw 3s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
@@ -281,6 +300,12 @@ dialog p{margin:0 0 10px;font-size:15px;color:#5f6b8f}
 <div id="reveal" role="dialog" aria-modal="true" aria-label="선물 공개"><div>
   <img class="rbox" src="gift.png" alt=""><div class="rin"><span class="re" id="re"></span><p id="rt"></p></div>
   <button id="rok">고마워요!</button></div></div>
+<div id="memo" role="dialog" aria-modal="true" aria-label="추억 사진"><div class="mc">
+  <div class="ask"><p>별자리에 남길 사진 1장을<br>찍어 볼까요? 📸</p>
+    <label class="mbtn">📸 찍기<input type="file" id="mcam" accept="image/*" capture="user"></label><label class="mbtn alt">🖼 앨범에서<input type="file" id="mlib" accept="image/*"></label></div>
+  <div class="view"><div class="pol"><img id="mimg" alt="이번 달 추억 사진"><p id="mdate"></p><span class="ps s1">⭐</span><span class="ps s2">✨</span><span class="ps s3">🌟</span></div>
+    <div class="tools"><button type="button" id="mre">다시 찍기</button><button type="button" id="mdel">지우기</button></div></div>
+  <p id="mhint" aria-live="polite"></p><button type="button" id="mclose">닫기</button></div></div>
 <div id="mood" role="dialog" aria-modal="true" aria-label="오늘 기분"><div>
   <div class="mq"><img src="momo.png" alt=""><span>오늘 기분<br>어땠어?</span></div>
   <div class="faces" id="faces"></div>
@@ -334,6 +359,7 @@ const evs=(d,datedOnly)=>st.events.split('\n').map(x=>x.trim()).flatMap(x=>{cons
 const WXE={sunny:'☀️',cloudy:'☁️',rain:'☔',snow:'⛄'};
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 let photo=localStorage.getItem(LS+'-photo')||'';
+let memo=null,memoURL=''; // this month's memory photo (IndexedDB), filled by loadMemo()
 let fresh=false,clipN=0; // animate the star that was just lit
 let now=new Date(),today=key(now),view=new Date(now.getFullYear(),now.getMonth(),1);
 
@@ -405,6 +431,7 @@ function goalLine(d){const ym=today.slice(0,7),n=monthDone(ym),g=st.gift,left=g.
   if(weekend(d))return '<div class="goal">내일은 쉬는 날 · 푹 쉬고 와요!</div>';
   return `<div class="goal">내일 별자리 완성하면<br><b>⭐ ${n+1}개!</b>${!st.gotM[ym]&&left>1?`<small>선물까지 ${left}개</small>`:!st.gotM[ym]&&left===1?'<small>내일이면 선물!</small>':''}</div>`}
 function renderGifts(){
+  const pic=memoURL||photo;
   const ym=today.slice(0,7),g=st.gift,n=monthDone(ym),got=!!st.gotM[ym],ok=n>=g.n&&!got;
   $('gtitle').textContent=`${+ym.slice(5)}월 선물`;
   $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
@@ -423,8 +450,8 @@ function renderGifts(){
     <circle cx="${mx}" cy="${my}" r="67" fill="#ffd43b"/><circle cx="${mx}" cy="${my}" r="60" fill="#cdeeff"/><image href="momo-face.png" x="${mx-60}" y="${my-60}" width="120" height="120" clip-path="url(#cm)"/>
     <image class="gbox" id="gbox" href="gift.png" x="${gx}" y="${gy}" width="${gs}" height="${gs}"/>
     ${got?`<text x="${gx+gs-30}" y="${gy+40}" font-size="64">🎉</text>`:''}
-    <g class="me"${photo?'':' id="addph" style="cursor:pointer"'}><circle cx="${at[0]}" cy="${at[1]}" r="49" fill="#ff8cc6"/><circle cx="${at[0]}" cy="${at[1]}" r="42" fill="#fff1a8"/>
-      ${photo?`<image href="${photo}" x="${at[0]-42}" y="${at[1]-42}" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40">📷</text>`}<rect x="${at[0]-80}" y="${at[1]-96}" width="160" height="36" rx="18" fill="#fff" opacity=".92"/><text x="${at[0]}" y="${at[1]-70}" text-anchor="middle" font-size="22" font-weight="900" fill="#3b2a14">${photo?esc(st.kid||'나'):'사진은 설정에서'}</text></g>
+    <g class="me" id="memo-node" style="cursor:pointer" role="button" aria-label="추억 사진"><circle cx="${at[0]}" cy="${at[1]}" r="49" fill="#ff8cc6"/><circle cx="${at[0]}" cy="${at[1]}" r="42" fill="#fff1a8"/>
+      ${pic?`<image href="${pic}" x="${at[0]-42}" y="${at[1]-42}" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40">📷</text>`}<rect x="${at[0]-80}" y="${at[1]-96}" width="160" height="36" rx="18" fill="#fff" opacity=".92"/><text x="${at[0]}" y="${at[1]-70}" text-anchor="middle" font-size="22" font-weight="900" fill="#3b2a14">${memoURL?'우리 추억 📸':'사진 찍기! 📷'}</text></g>
     <rect x="${Y.nm[0]-210}" y="${Y.nm[1]}" width="420" height="58" rx="29" fill="#ff8cc6" stroke="#fff" stroke-width="5"/><text x="${Y.nm[0]}" y="${Y.nm[1]+40}" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${got?esc(g.t):ok?'선물상자를 눌러 봐!':`⭐ ${Math.min(n,N)} / ${N} · 무슨 선물일까?`}</text>
   </svg>`;
 }
@@ -574,7 +601,7 @@ async function findCity(name){
 $('momo').innerHTML=momoImg('mimg');$('pmomo').innerHTML='<img class="yay" src="momo-yay.png" alt="" draggable="false"><i>✨</i><i>⭐</i><i>✨</i><i>💫</i>';
 // gifts: a parent confirms, then the stars are spent
 $('gchip').addEventListener('click',()=>pg.scrollTo({left:2*pg.clientWidth,behavior:still()?'auto':'smooth'}));
-$('gstage').addEventListener('click',e=>{if(e.target.closest('#addph'))return;if(!e.target.closest('#gbox'))return;const ym=today.slice(0,7),g=st.gift;
+$('gstage').addEventListener('click',e=>{if(e.target.closest('#memo-node'))return openMemo();if(!e.target.closest('#gbox'))return;const ym=today.slice(0,7),g=st.gift;
   if(monthDone(ym)<g.n||st.gotM[ym])return;
   $('re').textContent=g.e==='🎁'?'🎉':g.e;$('rt').textContent=g.t;$('reveal').className='show';stopTalk();
   setTimeout(()=>{$('reveal').className='show open';fanfare();confetti()},1500);
@@ -586,13 +613,41 @@ const askMood=()=>{const n=new Date();if(weekend(n)||n.getHours()<13||st.mood[ke
 $('faces').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=MOODS[+b.dataset.m];
   st.mood[today]=+b.dataset.m;save();$('mood').classList.remove('show');render();momoVO([[['moru/q'+(+b.dataset.m+1)],m.q]])});
 $('later').addEventListener('click',()=>$('mood').classList.remove('show'));
-{const g=$('edit');g.insertAdjacentHTML('beforeend','<i class="hold"></i>');let tm=0,held=false;
-  const stop=()=>{clearTimeout(tm);g.classList.remove('holding')};
-  g.addEventListener('pointerdown',e=>{e.preventDefault();g.classList.add('holding');tm=setTimeout(()=>{stop();held=true;g.dispatchEvent(new Event('open'))},1500)});
-  ['pointerup','pointerleave','pointercancel'].forEach(t=>g.addEventListener(t,stop));
-  g.addEventListener('click',()=>{if(held){held=false;return}momoTalk('설정은 엄마 아빠가 꾹 눌러요',2500)});
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('open'))}});
-  g.setAttribute('aria-label','설정 (꾹 누르기)')}
+// grown-up buttons: act only after a 1.5s press; a short tap just shows the hint
+function holdBtn(el,act,hint){el.insertAdjacentHTML('beforeend','<i class="hold"></i>');el.classList.add('hb');let tm=0,held=false;
+  const stop=()=>{clearTimeout(tm);el.classList.remove('holding')};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('holding');tm=setTimeout(()=>{stop();held=true;act()},1500)});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,stop));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  el.addEventListener('click',()=>{if(held){held=false;return}hint()});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})}
+holdBtn($('edit'),()=>$('edit').dispatchEvent(new Event('open')),()=>momoTalk('설정은 엄마 아빠가 꾹 눌러요',2500));
+$('edit').setAttribute('aria-label','설정 (꾹 누르기)');
+
+// ---- memory photo: one per month, kept only in this browser (IndexedDB), never uploaded ----
+const mdb=new Promise((ok,no)=>{try{const r=indexedDB.open('byeoljari',1);r.onupgradeneeded=()=>r.result.createObjectStore('memories',{keyPath:'ym'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+mdb.catch(()=>{});
+const mtx=(mode,fn)=>mdb.then(db=>new Promise((ok,no)=>{const t=db.transaction('memories',mode),q=fn(t.objectStore('memories'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)}));
+async function loadMemo(){let m=null;try{m=await mtx('readonly',x=>x.get(today.slice(0,7)))||null}catch(e){}
+  if(memoURL)URL.revokeObjectURL(memoURL);memo=m;memoURL=m?URL.createObjectURL(m.blob):'';renderGifts()}
+// canvas re-encode: max 800px, JPEG 0.7; also drops EXIF/GPS
+const shrink=file=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,800/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('encode')),'image/jpeg',.7)};
+  img.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};img.src=u});
+function openMemo(){const v=!!memo;$('memo').className='show '+(v?'view':'ask');$('mhint').textContent='';
+  if(v){$('mimg').src=memoURL;const [y,m,d]=memo.at.split('-').map(Number);$('mdate').textContent=`${y}년 ${m}월 ${d}일 ⭐`}}
+const closeMemo=()=>{$('memo').className=''};
+async function saveMemo(input){const f=input.files[0];input.value='';if(!f)return;$('mhint').textContent='사진을 담는 중…';
+  try{const blob=await shrink(f);await mtx('readwrite',x=>x.put({ym:today.slice(0,7),blob,at:today}));navigator.storage?.persist?.().catch(()=>{});
+    await loadMemo();openMemo();chime(true);confetti()}
+  catch(e){$('mhint').textContent='사진을 저장하지 못했어요. 다시 해 볼까요?'}}
+['mcam','mlib'].forEach(id=>$(id).addEventListener('change',e=>saveMemo(e.target)));
+const mhint=()=>{const h=$('mhint');h.textContent='엄마 아빠가 꾹 눌러요';h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')};
+holdBtn($('mre'),()=>{$('memo').className='show ask';$('mhint').textContent=''},mhint);
+holdBtn($('mdel'),async()=>{try{await mtx('readwrite',x=>x.delete(today.slice(0,7)))}catch(e){}await loadMemo();closeMemo()},mhint);
+$('mclose').addEventListener('click',closeMemo);
+$('memo').addEventListener('click',e=>{if(e.target===$('memo'))closeMemo()});
+loadMemo();
 let lastPoke=0;
 $('momo').addEventListener('click',()=>{const now=Date.now(),again=now-lastPoke<12000;lastPoke=now;
   momoVO([weekend(new Date())?VO.weekend[0]:again?VO.tickle[0]:pick(VO.hello)])});
@@ -607,7 +662,7 @@ if(XMAS){const v=$('tree');v.src='tree.mp4';v.hidden=false;
   v.addEventListener('loadedmetadata',()=>{v.currentTime=6});v.addEventListener('timeupdate',()=>{if(v.currentTime>19.4)v.currentTime=6});v.play().catch(()=>{})}
 render();weather();askMood();
 setInterval(weather,30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();askMood();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();askMood();if(memo&&memo.ym!==today.slice(0,7))loadMemo();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
 // two pages: swipe or tap the pills
 const pg=$('pages'),dots=[...document.querySelectorAll('.dots button')];
 dots.forEach(b=>b.addEventListener('click',()=>pg.scrollTo({left:+b.dataset.p*pg.clientWidth,behavior:still()?'auto':'smooth'})));
