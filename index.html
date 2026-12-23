@@ -266,24 +266,24 @@ const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
 let talkUntil=0,talkTimer=0;
 // 모모 voice clips (recorded with Clova Dubbing); {n} = child's name in the bubble text
+// 머루 voice (typecast), one file per sentence; a line plays its sentences back to back
 const VO={
- hello:[['hello1','안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],['hello2','{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
- tickle:[['hello3','간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
- hand:[['hand1','손 씻고 왔구나! 세균들이 도망갔어! 멋져!'],['hand2','뽀득뽀득! 손이 반짝반짝하네! 최고야!']],
- bag:[['bag1','가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!'],['bag2','가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!']],
- shirt:[['shirt1','옷 걸어 놓고 왔구나! 옷이 고맙대. 멋져!'],['shirt2','옷걸이에 쏙! 정리 대장!']],
- sock:[['sock1','양말 빨래통에 넣고 왔구나! 냄새 양말 잡았다! 멋져!']],
- shoe:[['shoe1','신발 정리하고 왔구나! 신발들이 나란히 섰네. 멋져!'],['shoe2','신발 짝꿍 맞추기 성공! 최고!']],
- teeth:[['teeth1','양치하고 왔구나! 이가 하얗게 웃고 있어. 멋져!']],
- left:{4:['left4','첫 번째 별 반짝!'],3:['left3','별 두 개! 반이나 왔어!'],2:['left2','별 세 개! 조금만 더!'],1:['left1','딱 하나 남았어! 할 수 있어!']},
- done:[['done1','우와! 별자리를 다 완성했어! 최고야!'],['done2','반짝반짝 별자리 완성! 오늘도 해냈다! 하이파이브!']],
- weekend:[['weekend1','오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나!']]
+ hello:[[['moru/m0', 'moru/m1', 'moru/m2'],'안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],[['moru/m3', 'moru/m4', 'moru/m5'],'{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
+ tickle:[[['moru/m6', 'moru/m7'],'간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
+ hand:[[['moru/m8', 'moru/m9'],'손 씻고 왔구나! 세균들이 도망갔어! 멋져!'],[['moru/m10'],'뽀득뽀득! 손이 반짝반짝하네! 최고야!']],
+ bag:[[['moru/m11'],'가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!'],[['moru/m12', 'moru/m13'],'가방 제자리! 와, {n} 진짜 형님 같다!']],
+ shirt:[[['moru/m14', 'moru/m15'],'옷 걸어 놓고 왔구나! 옷이 고맙대. 멋져!'],[['moru/m16', 'moru/m17'],'옷걸이에 쏙! 정리 대장 {n}!']],
+ sock:[[['moru/m18'],'양말 빨래통에 넣고 왔구나! 냄새 양말 잡았다! 멋져!'],[['moru/m19', 'moru/m20'],'양말 두 짝 다 넣었어? 우와, 완벽해!']],
+ shoe:[[['moru/m21'],'신발 정리하고 왔구나! 신발들이 나란히 섰네. 멋져!'],[['moru/m22'],'신발 짝꿍 맞추기 성공! {n} 최고!']],
+ left:{4:[['moru/m23'],'첫 번째 별 반짝!'],3:[['moru/m24', 'moru/m25'],'별 두 개! 반이나 왔어!'],2:[['moru/m26', 'moru/m27'],'별 세 개! 조금만 더!'],1:[['moru/m28'],'딱 하나 남았어! {n}라면 할 수 있어!']},
+ done:[[['moru/m29', 'moru/m30'],'우와! 별자리를 다 완성했어! 최고야!'],[['moru/m31', 'moru/m32', 'moru/m33'],'반짝반짝 별자리 완성! 오늘도 해냈다, 하이파이브!']],
+ weekend:[[['moru/m34', 'moru/m35'],'오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나, {n}!']]
 };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let AC=null;const BUF={};
 function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
 async function load(k){if(BUF[k])return BUF[k];const r=await fetch('voice/'+k+'.mp3');BUF[k]=await ac().decodeAudioData(await r.arrayBuffer());return BUF[k]}
-function preload(){Object.values(VO).flatMap(v=>Array.isArray(v)?v:Object.values(v)).forEach(([k])=>load(k).catch(()=>{}))}
+function preload(){Object.values(VO).flatMap(v=>Array.isArray(v)?v:Object.values(v)).flatMap(([k])=>k).forEach(k=>load(k).catch(()=>{}))}
 // play clips back to back, trimmed of silence; a new talk stops the old one
 let active=[],talkId=0;
 function stopTalk(){active.forEach(x=>{try{x.stop()}catch(e){}});active=[];try{speechSynthesis.cancel()}catch(e){}}
@@ -299,7 +299,7 @@ async function playClips(keys){
 }
 async function momoVO(lines){
   const text=lines.map(l=>l[1]).join(' ').replace(/\{n\}/g,st.kid||'친구');
-  const ms=await playClips(lines.map(l=>l[0]));if(ms<0)return;
+  const ms=await playClips(lines.flatMap(l=>l[0]));if(ms<0)return;
   momoTalk(text,ms?ms+600:0);
 }
 function momoTalk(text,ms){
