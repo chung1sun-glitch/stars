@@ -376,7 +376,7 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
   <div class="row" style="align-items:center"><img id="photo-prev" alt=""><input type="file" id="photo" accept="image/*" aria-label="사진 고르기"><button type="button" class="no" id="nophoto" style="min-height:46px">빼기</button></div>
   <h3>날씨 지역</h3><div class="row"><input id="city" maxlength="20" aria-label="지역"></div>
   <div class="row"><select id="force" aria-label="배경 직접 고르기"><option value="">자동 (지금 날씨)</option><option value="day sunny">낮 맑음</option><option value="day cloudy">낮 흐림</option><option value="day rain">낮 비</option><option value="day snow">낮 눈</option><option value="night sunny">밤 맑음</option><option value="night cloudy">밤 흐림</option><option value="night rain">밤 비</option><option value="night snow">밤 눈</option></select></div>
-  <p style="font-size:13px;color:#8a83a8;margin:14px 0 0">모모 목소리는 일레븐랩스(elevenlabs.io)로 만들었어요.</p>
+  <p style="font-size:13px;color:#8a83a8;margin:14px 0 0">모모 목소리는 타입캐스트(typecast.ai)로 만들었어요.</p>
   <div class="acts"><button type="button" class="no" id="cancel">취소</button><button type="submit" class="ok">저장</button></div>
 </form></dialog>
 
@@ -532,28 +532,19 @@ const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 
 // 지우 -> 지우야, 하은 -> 하은아
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
 let talkUntil=0,talkTimer=0;
-// 모모 voice clips (ElevenLabs eleven_v3, one whole line per file); {n} = child's name in the bubble text
-// 모모 voice (ElevenLabs), one file per line
+// 모모 voice clips (recorded with Clova Dubbing); {n} = child's name in the bubble text
+// 머루 voice (typecast), one file per sentence; a line plays its sentences back to back
 const VO={
- hello:[[['moru/m0'],'안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],[['moru/m3'],'{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
- tickle:[[['moru/m6'],'간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
- hand:[[['moru/m8'],'손 씻고 왔구나! 세균들이 도망갔어! 멋져!'],[['moru/m10'],'뽀득뽀득! 손이 반짝반짝하네! 최고야!']],
- bag:[[['moru/m11'],'가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!'],[['moru/m12'],'가방 제자리! 와, {n} 진짜 형님 같다!']],
- shirt:[[['moru/m14'],'옷 걸어 놓고 왔구나! 옷이 고맙대. 멋져!'],[['moru/m16'],'옷걸이에 쏙! 우리 {n}는 정리 대장!']],
- sock:[[['moru/m18'],'양말 빨래통에 넣고 왔구나! 냄새 양말 잡았다! 멋져!'],[['moru/m19'],'양말 두 짝 다 넣었어? 우와, 완벽해!']],
+ hello:[[['moru/m0', 'moru/m1', 'moru/m2'],'안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],[['moru/m3', 'moru/m4', 'moru/m5'],'{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
+ tickle:[[['moru/m6', 'moru/m7'],'간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
+ hand:[[['moru/m8', 'moru/m9'],'손 씻고 왔구나! 세균들이 도망갔어! 멋져!'],[['moru/m10'],'뽀득뽀득! 손이 반짝반짝하네! 최고야!']],
+ bag:[[['moru/m11'],'가방 걸고 왔구나! 가방도 쉬러 갔네. 멋져!'],[['moru/m12', 'moru/m13'],'가방 제자리! 와, {n} 진짜 형님 같다!']],
+ shirt:[[['moru/m14', 'moru/m15'],'옷 걸어 놓고 왔구나! 옷이 고맙대. 멋져!'],[['moru/m16', 'moru/m17'],'옷걸이에 쏙! 정리 대장 {n}!']],
+ sock:[[['moru/m18'],'양말 빨래통에 넣고 왔구나! 냄새 양말 잡았다! 멋져!'],[['moru/m19', 'moru/m20'],'양말 두 짝 다 넣었어? 우와, 완벽해!']],
  shoe:[[['moru/m21'],'신발 정리하고 왔구나! 신발들이 나란히 섰네. 멋져!'],[['moru/m22'],'신발 짝꿍 맞추기 성공! {n} 최고!']],
- left:{4:[['moru/m23'],'첫 번째 별 반짝!'],3:[['moru/m24'],'별 두 개! 반이나 왔어!'],2:[['moru/m26'],'별 세 개! 조금만 더!'],1:[['moru/m28'],'딱 하나 남았어! {n}라면 할 수 있어!']},
- done:[[['moru/m29'],'우와! 별자리를 다 완성했어! 최고야!'],[['moru/m31'],'반짝반짝 별자리 완성! 오늘도 해냈다, 하이파이브!']],
- teeth:[[['moru/teeth'],'양치하고 왔구나! 이가 하얗게 웃고 있어. 멋져!']],
- cup:[[['moru/cup'],'물 마시고 왔구나! 꿀꺽꿀꺽, 쑥쑥 크겠다!']],
- book:[[['moru/book'],'책 읽고 왔구나! 무슨 이야기였어? 나도 궁금해!']],
- toy:[[['moru/toy'],'장난감 정리하고 왔구나! 장난감들이 집에 갔대. 멋져!']],
- potty:[[['moru/potty'],'화장실 다녀왔구나! 시원하지? 잘했어!']],
- bath:[[['moru/bath'],'목욕하고 왔구나! 음~ {n}한테서 좋은 냄새 나!']],
- snack:[[['moru/snack'],'간식 맛있게 먹었구나! 냠냠, 나도 한 입만!']],
- bonus:[[['moru/bonus'],'고마워! 마음 별이 반짝 💛']],
- hold:[[['moru/hold'],'설정은 엄마 아빠가 꾹 눌러요']],
- weekend:[[['moru/m34'],'오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나, {n}!']]
+ left:{4:[['moru/m23'],'첫 번째 별 반짝!'],3:[['moru/m24', 'moru/m25'],'별 두 개! 반이나 왔어!'],2:[['moru/m26', 'moru/m27'],'별 세 개! 조금만 더!'],1:[['moru/m28'],'딱 하나 남았어! {n}라면 할 수 있어!']},
+ done:[[['moru/m29', 'moru/m30'],'우와! 별자리를 다 완성했어! 최고야!'],[['moru/m31', 'moru/m32', 'moru/m33'],'반짝반짝 별자리 완성! 오늘도 해냈다, 하이파이브!']],
+ weekend:[[['moru/m34', 'moru/m35'],'오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나, {n}!']]
 };
 // how was today? each face gets a gentle question from Momo
 const MOODS=[{e:'😄',t:'신나!',c:'#ffd43b',q:'와, 신났구나! 오늘 뭐가 제일 재밌었어?'},{e:'🙂',t:'좋아',c:'#55e0b0',q:'좋았구나! 오늘 누구랑 놀았어?'},{e:'😐',t:'그냥',c:'#5bc0ff',q:'그랬구나. 오늘 점심은 뭐 먹었어?'},{e:'😢',t:'속상해',c:'#b197fc',q:'속상했구나. 모모가 꼭 안아 줄게. 엄마 아빠한테 얘기해 볼까?'},{e:'😠',t:'화나',c:'#ff8cc6',q:'화났구나. 숨 크게 쉬어 보자. 후~ 무슨 일 있었어?'}];
@@ -598,7 +589,7 @@ function thump(){try{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.cre
 function chime(up){try{const c=ac();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
 
 $('today').addEventListener('click',e=>{
-  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoVO(VO.bonus)},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
+  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoTalk('고마워! 마음 별이 반짝 💛')},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
   const b=e.target.closest('.m');if(!b)return;
   today=key(new Date());
   const i=+b.dataset.i,dn=done().slice(),at=dn.indexOf(i),was=dn.length;
@@ -705,7 +696,7 @@ function holdBtn(el,act,hint){el.insertAdjacentHTML('beforeend','<i class="hold"
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('click',()=>{if(held){held=false;return}hint()});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})}
-holdBtn($('edit'),()=>$('edit').dispatchEvent(new Event('open')),()=>momoVO(VO.hold));
+holdBtn($('edit'),()=>$('edit').dispatchEvent(new Event('open')),()=>momoTalk('설정은 엄마 아빠가 꾹 눌러요',2500));
 $('edit').setAttribute('aria-label','설정 (꾹 누르기)');
 
 const vtShow=()=>{$('vt').textContent=st.voice?'🔊':'🔇';$('vt').setAttribute('aria-pressed',String(st.voice))};vtShow();
