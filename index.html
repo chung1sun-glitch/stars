@@ -376,6 +376,7 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
   <div class="row" style="align-items:center"><img id="photo-prev" alt=""><input type="file" id="photo" accept="image/*" aria-label="사진 고르기"><button type="button" class="no" id="nophoto" style="min-height:46px">빼기</button></div>
   <h3>날씨 지역</h3><div class="row"><input id="city" maxlength="20" aria-label="지역"></div>
   <div class="row"><select id="force" aria-label="배경 직접 고르기"><option value="">자동 (지금 날씨)</option><option value="day sunny">낮 맑음</option><option value="day cloudy">낮 흐림</option><option value="day rain">낮 비</option><option value="day snow">낮 눈</option><option value="night sunny">밤 맑음</option><option value="night cloudy">밤 흐림</option><option value="night rain">밤 비</option><option value="night snow">밤 눈</option></select></div>
+  <p style="font-size:13px;color:#8a83a8;margin:14px 0 0">모모 목소리는 타입캐스트(typecast.ai)로 만들었어요.</p>
   <div class="acts"><button type="button" class="no" id="cancel">취소</button><button type="submit" class="ok">저장</button></div>
 </form></dialog>
 
@@ -597,7 +598,7 @@ $('today').addEventListener('click',e=>{
   if(at<0){const nb=document.querySelector(`.m[data-i="${i}"]`);nb.classList.add('bump');burst(nb,dn.length);}
   const m=st.missions[i],who=call(st.kid);
   if(at<0)setTimeout(()=>{
-    if(dn.length>=5&&was<5) return momoVO([pick(VO.done)]);
+    if(dn.length>=5&&was<5) return momoVO([[['moru/m36'],`잘했어~ ${call(st.kid)||'친구야'}!`],pick(VO.done)]);
     if(VO[m.i]) return momoVO([pick(VO[m.i]),VO.left[5-dn.length]]);
     momoTalk(`${DID[m.i]||m.t+' 했구나'}! 멋져${who?' '+who:''}!`);
   },350);
