@@ -533,7 +533,7 @@ const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
 let talkUntil=0,talkTimer=0;
 // 모모 voice clips (ElevenLabs eleven_v3, one whole line per file); {n} = child's name in the bubble text
-// 머루 voice (typecast), one file per sentence; a line plays its sentences back to back
+// 모모 voice (ElevenLabs), one file per line
 const VO={
  hello:[[['moru/m0'],'안녕, {n}! 나 모모야. 오늘 어린이집 재밌었어?'],[['moru/m3'],'{n} 왔다! 보고 싶었어! 우리 별 모으러 가자!']],
  tickle:[[['moru/m6'],'간지러워! 히히, 나 말고 별 버튼 눌러 봐!']],
@@ -544,6 +544,15 @@ const VO={
  shoe:[[['moru/m21'],'신발 정리하고 왔구나! 신발들이 나란히 섰네. 멋져!'],[['moru/m22'],'신발 짝꿍 맞추기 성공! {n} 최고!']],
  left:{4:[['moru/m23'],'첫 번째 별 반짝!'],3:[['moru/m24'],'별 두 개! 반이나 왔어!'],2:[['moru/m26'],'별 세 개! 조금만 더!'],1:[['moru/m28'],'딱 하나 남았어! {n}라면 할 수 있어!']},
  done:[[['moru/m29'],'우와! 별자리를 다 완성했어! 최고야!'],[['moru/m31'],'반짝반짝 별자리 완성! 오늘도 해냈다, 하이파이브!']],
+ teeth:[[['moru/teeth'],'양치하고 왔구나! 이가 하얗게 웃고 있어. 멋져!']],
+ cup:[[['moru/cup'],'물 마시고 왔구나! 꿀꺽꿀꺽, 쑥쑥 크겠다!']],
+ book:[[['moru/book'],'책 읽고 왔구나! 무슨 이야기였어? 나도 궁금해!']],
+ toy:[[['moru/toy'],'장난감 정리하고 왔구나! 장난감들이 집에 갔대. 멋져!']],
+ potty:[[['moru/potty'],'화장실 다녀왔구나! 시원하지? 잘했어!']],
+ bath:[[['moru/bath'],'목욕하고 왔구나! 음~ {n}한테서 좋은 냄새 나!']],
+ snack:[[['moru/snack'],'간식 맛있게 먹었구나! 냠냠, 나도 한 입만!']],
+ bonus:[[['moru/bonus'],'고마워! 마음 별이 반짝 💛']],
+ hold:[[['moru/hold'],'설정은 엄마 아빠가 꾹 눌러요']],
  weekend:[[['moru/m34'],'오늘은 쉬는 날이야! 신나게 놀고, 월요일에 또 만나, {n}!']]
 };
 // how was today? each face gets a gentle question from Momo
@@ -589,7 +598,7 @@ function thump(){try{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.cre
 function chime(up){try{const c=ac();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
 
 $('today').addEventListener('click',e=>{
-  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoTalk('고마워! 마음 별이 반짝 💛')},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
+  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoVO(VO.bonus)},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
   const b=e.target.closest('.m');if(!b)return;
   today=key(new Date());
   const i=+b.dataset.i,dn=done().slice(),at=dn.indexOf(i),was=dn.length;
@@ -696,7 +705,7 @@ function holdBtn(el,act,hint){el.insertAdjacentHTML('beforeend','<i class="hold"
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('click',()=>{if(held){held=false;return}hint()});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})}
-holdBtn($('edit'),()=>$('edit').dispatchEvent(new Event('open')),()=>momoTalk('설정은 엄마 아빠가 꾹 눌러요',2500));
+holdBtn($('edit'),()=>$('edit').dispatchEvent(new Event('open')),()=>momoVO(VO.hold));
 $('edit').setAttribute('aria-label','설정 (꾹 누르기)');
 
 const vtShow=()=>{$('vt').textContent=st.voice?'🔊':'🔇';$('vt').setAttribute('aria-pressed',String(st.voice))};vtShow();
