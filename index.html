@@ -550,9 +550,10 @@ const VO={
 const MOODS=[{e:'😄',t:'신나!',c:'#ffd43b',q:'와, 신났구나! 오늘 뭐가 제일 재밌었어?'},{e:'🙂',t:'좋아',c:'#55e0b0',q:'좋았구나! 오늘 누구랑 놀았어?'},{e:'😐',t:'그냥',c:'#5bc0ff',q:'그랬구나. 오늘 점심은 뭐 먹었어?'},{e:'😢',t:'속상해',c:'#b197fc',q:'속상했구나. 모모가 꼭 안아 줄게. 엄마 아빠한테 얘기해 볼까?'},{e:'😠',t:'화나',c:'#ff8cc6',q:'화났구나. 숨 크게 쉬어 보자. 후~ 무슨 일 있었어?'}];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let AC=null;const BUF={};
-function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
+// iPad에서 화면이 꺼졌다 켜지면 state가 'interrupted'로 남아 소리가 안 남: running이 아니면 매번 깨움
+function ac(){if(!AC||AC.state==='closed'){AC=new (window.AudioContext||window.webkitAudioContext)()}if(AC.state!=='running')AC.resume().catch(()=>{});return AC}
 async function load(k){if(BUF[k])return BUF[k];const r=await fetch('voice/'+k+'.mp3?v=tc');BUF[k]=await ac().decodeAudioData(await r.arrayBuffer());return BUF[k]}
-function preload(){Object.values(VO).flatMap(v=>Array.isArray(v)?v:Object.values(v)).flatMap(([k])=>k).forEach(k=>load(k).catch(()=>{}))}
+function preload(){load('moru/m36').catch(()=>{});Object.values(VO).flatMap(v=>Array.isArray(v)?v:Object.values(v)).flatMap(([k])=>k).forEach(k=>load(k).catch(()=>{}))}
 // play clips back to back, trimmed of silence; a new talk stops the old one
 let active=[],talkId=0;
 function stopTalk(){active.forEach(x=>{try{x.stop()}catch(e){}});active=[];try{speechSynthesis.cancel()}catch(e){}}
@@ -561,7 +562,8 @@ function trim(k,b){if(TRIM[k])return TRIM[k];const d=b.getChannelData(0),th=.02;
   const off=Math.max(0,a/b.sampleRate-.04),end=Math.min(b.duration,z/b.sampleRate+.12);return TRIM[k]=[off,end-off]}
 async function playClips(keys){
   stopTalk();const id=++talkId;if(!st.voice)return 0;
-  try{const c=ac(),bufs=await Promise.all(keys.map(load));if(id!==talkId)return -1;let t=c.currentTime+.05;
+  try{const c=ac(),got=await Promise.all(keys.map(k=>load(k).then(b=>[k,b],()=>null)));if(id!==talkId)return -1;
+    const ok=got.filter(Boolean);if(!ok.length)return 0;keys=ok.map(x=>x[0]);const bufs=ok.map(x=>x[1]);if(c.state!=='running')await c.resume().catch(()=>{});let t=c.currentTime+.05;
     bufs.forEach((b,i)=>{const [off,dur]=trim(keys[i],b),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(t,off,dur);active.push(src);t+=dur+.25});
     return (t-c.currentTime)*1000;
   }catch(e){return 0}
@@ -597,11 +599,12 @@ $('today').addEventListener('click',e=>{
   st.days[today]=dn;save();fresh=at<0;render();
   if(at<0){const nb=document.querySelector(`.m[data-i="${i}"]`);nb.classList.add('bump');burst(nb,dn.length);}
   const m=st.missions[i],who=call(st.kid);
+  const full=at<0&&dn.length>=5&&was<5;if(full)setTimeout(fanfare,400); // 완성은 팡파르 먼저, 모모 칭찬은 그 뒤에
   if(at<0)setTimeout(()=>{
-    if(dn.length>=5&&was<5) return momoVO([[['moru/m36'],`잘했어~ ${call(st.kid)||'친구야'}!`],pick(VO.done)]);
+    if(full) return momoVO([[['moru/m36'],`잘했어~ ${call(st.kid)||'친구야'}!`],pick(VO.done)]);
     if(VO[m.i]) return momoVO([pick(VO[m.i]),VO.left[5-dn.length]]);
     momoTalk(`${DID[m.i]||m.t+' 했구나'}! 멋져${who?' '+who:''}!`);
-  },350);
+  },full?2700:350);
   if(at<0){chime(true);setTimeout(thump,180);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('bigc').classList.remove('seq');void $('bigc').getBoundingClientRect();$('bigc').classList.add('seq');$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
 });
 $('yay').addEventListener('click',()=>$('party').classList.remove('show'));
@@ -704,7 +707,7 @@ $('vt').addEventListener('click',()=>{st.voice=!st.voice;save();vtShow();if(st.v
 let lastPoke=0;
 $('momo').addEventListener('click',()=>{const now=Date.now(),again=now-lastPoke<12000;lastPoke=now;
   momoVO([weekend(new Date())?VO.weekend[0]:again?VO.tickle[0]:pick(VO.hello)])});
-addEventListener('pointerdown',()=>{ac();preload()},{once:true});
+addEventListener('pointerdown',()=>{ac();preload()},{once:true});addEventListener('pointerdown',()=>{if(AC)ac()});
 console.assert(call('지우')==='지우야'&&call('하은')==='하은아','vocative');
 {const keep=st.days;st.days={'2026-12-21':[0,1,2,3,4],'2026-12-22':[0,1],'2026-12-26':[0,1,2,3,4],'2026-11-30':[0,1,2,3,4]};console.assert(monthDone('2026-12')===1,'month gift: full weekdays of this month only');st.days=keep}
 {const keep=st.events;st.events='12-25 🎄 성탄\n수 🎨 미술\n2025-12-25 옛날';const x=new Date(2026,11,25),y=new Date(2026,11,23);console.assert(evs(x).join()==='🎄 성탄'&&evs(y).join()==='🎨 미술'&&evs(y,true).length===0,'special days');st.events=keep}
@@ -715,7 +718,7 @@ if(XMAS){const v=$('tree');v.src=TH.video;v.hidden=false;
   v.addEventListener('loadedmetadata',()=>{v.currentTime=6});v.addEventListener('timeupdate',()=>{if(v.currentTime>19.4)v.currentTime=6});v.play().catch(()=>{})}
 render();weather();askMood();
 setInterval(weather,30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();askMood();if(memo&&memo.ym!==today.slice(0,7))loadMemo();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC)ac();render();askMood();if(memo&&memo.ym!==today.slice(0,7))loadMemo();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
 // two pages: swipe or tap the pills
 const pg=$('pages'),dots=[...document.querySelectorAll('.dots button')];
 dots.forEach(b=>b.addEventListener('click',()=>pg.scrollTo({left:+b.dataset.p*pg.clientWidth,behavior:still()?'auto':'smooth'})));
