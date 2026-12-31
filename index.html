@@ -718,7 +718,7 @@ function momoTalk(text,ms){
   const m=$('momo');m.classList.remove('talk');void m.offsetWidth;m.classList.add('talk');
   if(!ms)say(text);clearTimeout(talkTimer);talkTimer=setTimeout(()=>{m.classList.remove('talk');render()},hold+100);
 }
-function say(t){if(!st.voice)return;try{stopTalk();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;u.pitch=1.45;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t){if(!st.voice)return;try{stopTalk();const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}\uFE0F?/gu,''));u.lang='ko-KR';u.rate=.95;u.pitch=1.45;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function fanfare(){try{const c=ac(),t0=c.currentTime+.05,out=c.createGain();out.gain.value=.5;out.connect(c.destination);
   [[392,0,.14],[392,.16,.14],[392,.32,.14],[523,.48,.5],[466,1.0,.22],[523,1.24,.16],[659,1.42,.9]].forEach(([f,at,d])=>{
     [f,f*1.005].forEach(fr=>{const o=c.createOscillator(),lp=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=fr;lp.type='lowpass';lp.frequency.value=2400;
@@ -733,7 +733,7 @@ function thump(){try{const c=ac(),t=c.currentTime,o=c.createOscillator(),g=c.cre
 function chime(up){try{const c=ac();(up?[660,880,1175,1568]:[440]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.1;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.52)})}catch(e){}}
 
 $('today').addEventListener('click',e=>{
-  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoTalk('고마워! 마음 별이 반짝 💛')},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
+  if(e.target.closest('#bonus')){const d=st.bonus.days;if(d[today])delete d[today];else{d[today]=1;setTimeout(()=>{chime(true);momoVO([[['moru/m36','moru/m30'],'잘했어~ 최고야!']])},50)}save();render();if(d[today])$('bonus').classList.add('bump');return}
   const b=e.target.closest('.m');if(!b)return;
   today=key(new Date());
   const i=+b.dataset.i,dn=done().slice(),at=dn.indexOf(i),was=dn.length;
