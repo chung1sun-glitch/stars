@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>/* 둥근 글꼴: 나눔스퀘어라운드 (네이버 공식 배포) */
-@font-face{font-family:"Round";font-weight:100 500;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format("woff2")}
-@font-face{font-family:"Round";font-weight:600 1000;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format("woff2")}</style>
+@font-face{font-family:"Round";font-weight:100 500;font-display:swap;ascent-override:90%;descent-override:22%;line-gap-override:0%;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format("woff2")}
+@font-face{font-family:"Round";font-weight:600 1000;font-display:swap;ascent-override:90%;descent-override:22%;line-gap-override:0%;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format("woff2")}</style>
 <style>
 :root{--gold:#ffd66b;--gold2:#f0a500}
 *{box-sizing:border-box;min-width:0}
@@ -443,9 +443,9 @@ body:not(.xmas).night{background:#0b0f3a}
 .ring{--D:calc(var(--rw)*.965)}
 #ring{margin-bottom:calc(var(--D)*.92)}
 .ring .mrow{position:absolute;left:50%;top:calc(var(--rw)/2);width:0;height:0;margin:0;display:block;gap:0;z-index:2}
-.ring .mrow::before{left:calc(var(--D)*-.9);top:calc(var(--D)*1.11);bottom:auto;width:calc(var(--D)*1.15);height:calc(var(--D)*.36)}
-.ring #momo{position:absolute;left:calc(var(--D)*-.80);top:calc(var(--D)*.507);width:calc(var(--D)*.723);height:calc(var(--D)*.88)}
-.ring #momo video.mv{position:absolute;left:calc(var(--D)*-.097);top:calc(var(--D)*-.452);height:calc(var(--D)*1.588);width:auto;margin:0;max-width:none}
+.ring .mrow::before{left:calc(var(--D)*-.8);top:calc(var(--D)*1.11);bottom:auto;width:calc(var(--D)*1.15);height:calc(var(--D)*.36)}
+.ring #momo{position:absolute;left:calc(var(--D)*-.68);top:calc(var(--D)*.507);width:calc(var(--D)*.723);height:calc(var(--D)*.88)}
+.ring #momo video.mv{position:absolute;left:calc(var(--D)*-.097);top:calc(var(--D)*-.452);height:calc(var(--D)*1.588);width:calc(var(--D)*.893);margin:0;max-width:none}
 .ring #mui{position:absolute;left:calc(var(--D)*-.158);top:calc(var(--D)*.844);width:calc(var(--D)*.38);height:calc(var(--D)*.546);z-index:1;margin:0}
 .ring #mui img{width:100%;height:auto;margin:0}
 .ring .cnt{position:absolute;left:calc(var(--D)*.2);top:calc(var(--D)*.8);transform:translateY(-50%);margin:0;flex:none;white-space:normal;word-break:keep-all;width:max-content;max-width:calc(var(--D)*1.05)}
@@ -603,7 +603,7 @@ function render(){
   $('ring').innerHTML=constellation(n,fresh);fresh=false;
   $('ring').classList.toggle('full',n>=5);
   if(Date.now()>talkUntil) $('cnt').innerHTML=rest?'오늘은 쉬어가는 밤이에요':off?'주말엔 별도 쉬어요':n>=5?'별자리 <b>완성!</b>':n?`별 <b>${n}</b>개 연결 · ${5-n}개 남았어요`:'첫 번째 별을 켜 볼까요?';requestAnimationFrame(fitCnt);
-  const bon=st.bonus.days[today],bonus=`<button class="bonus${bon?' on':''}" id="bonus" aria-pressed="${!!bon}"><span aria-hidden="true">${bon?'💛':'🤍'}</span>보너스 · ${esc(st.bonus.t)}${bon?' <b>했어요!</b>':''}</button>`;
+  const bon=st.bonus.days[today],bonus=`<button class="bonus${bon?' on':''}" id="bonus" aria-pressed="${!!bon}"><span aria-hidden="true">${bon?'💛':'🤍'}</span>보너스 · ${esc(st.bonus.t)}${bon?' <b>최고야!</b>':''}</button>`;
   $('today').innerHTML=(off?(rest?`<div class="rest"><b>오늘은 쉬어가는 밤 🌙</b><span>푹 쉬고 다음에 다시 별을 이어요</span></div>`:`<div class="rest"><b>오늘은 쉬는 날!</b><span>월요일에 다시 별을 이어요</span></div>`)
    :`<ul id="list">${st.missions.map((m,i)=>{const on=dn.includes(i);return `<li><button class="m${on?' on':''}" style="--c:${TILE[i%6][0]};--c2:${TILE[i%6][1]};--d:${TILE[i%6][2]}" data-i="${i}" aria-pressed="${on}" aria-label="${esc(m.t)}"><span class="ic" aria-hidden="true" style="animation-delay:${i*.55}s">${PIC[m.i]?`<img src="icons/${m.i}.png" alt="" draggable="false">`:(ICONS[m.i]||ICONS.hand)[0]}</span><span class="lb">${esc(m.t)}</span><svg class="stamp" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${starPath(11.5,5)}" fill="#ffd66b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>${on?'<span class="ok" aria-hidden="true">참 잘<br>했어요</span>':''}</button></li>`}).join('')}</ul>`)+bonus;
   if(window.bedtimeButton)bedtimeButton(n>=5);
