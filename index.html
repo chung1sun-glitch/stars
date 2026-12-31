@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="별자리">
 <meta name="theme-color" content="#0a0f2a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#ffd66b;--gold2:#f0a500}
 *{box-sizing:border-box;min-width:0}
@@ -84,6 +84,7 @@ body.onp3 #tree{opacity:0}
 .cnt b{color:#e08a00}
 .cnt.pop{animation:starpop .45s cubic-bezier(.3,1.6,.5,1)}
 /* finished: Momo jumps for joy with sparkles */
+#party .pd{position:absolute;bottom:0;height:min(72vh,70vw);width:auto;pointer-events:none}#party .pd.l{left:0}#party .pd.r{right:0}#party>div{position:relative;z-index:1}#pmomo{height:min(12vh,90px)}
 #pmomo{position:relative;width:min(36vw,230px,25vh);margin:0 auto 2px}
 #pmomo .yay{display:block;width:100%;height:auto;transform-origin:50% 100%;-webkit-user-drag:none}
 #party.show #pmomo .yay{animation:yayin .6s cubic-bezier(.2,1.6,.4,1),jump .8s .6s ease-in-out infinite}
@@ -94,7 +95,7 @@ body.onp3 #tree{opacity:0}
 #pmomo i:nth-of-type(3){right:-18%;top:52%;animation-delay:.6s}#pmomo i:nth-of-type(4){left:-52%;top:30%;animation-delay:.85s}
 @keyframes twk{50%{transform:scale(1.5) rotate(20deg);opacity:.4}}
 #list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
-#list{max-width:calc((100dvh - 215px)*1.36);margin:0 auto;width:100%}
+#list{max-width:calc((100dvh - 250px)*1.36);margin:0 auto;width:100%}
 @media (orientation:portrait){#ring{width:min(80vw,26vh)}#list{max-width:max(330px,min(680px,calc((100dvh - 830px)*1.39)))}}
 #list li{grid-column:span 2}#list li:nth-child(4){grid-column:2/span 2}
 .m{position:relative;width:100%;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;border:5px solid #fff;border-radius:32px;background:linear-gradient(170deg,var(--c2) 0%,var(--c) 55%);color:#3b2a14;font:900 19px/1.2 "Noto Sans KR",sans-serif;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .1s,box-shadow .1s;box-shadow:0 9px 0 var(--d),0 14px 18px rgba(0,0,0,.18)}
@@ -237,14 +238,18 @@ header .hr{display:flex;align-items:center}
 #reveal.open button{visibility:visible}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
 /* mood check after daycare */
-#mood{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.8);z-index:9;text-align:center;color:#fff;padding:20px}
-#mood.show{display:grid}
-#mood .mq{display:flex;align-items:center;justify-content:center;gap:12px;font:900 min(34px,4.6vh)/1.25 "Noto Sans KR",sans-serif;margin-bottom:min(22px,2.6vh)}
-#mood .mq img{height:min(150px,18vh);animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%}
-#mood .faces{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-#mood .faces button{border:5px solid #fff;border-radius:28px;background:var(--c);width:min(150px,17vw,19vh);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:min(20px,2.4vh);color:#3b2a14;box-shadow:0 7px 0 rgba(0,0,0,.25)}
-#mood .faces b{font-size:min(64px,8vh);line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
-#mood .later{margin-top:min(20px,2.4vh);background:none;border:0;color:#cfd6f5;font-size:17px;text-decoration:underline;min-height:44px}
+#mood{position:fixed;inset:0;display:none;z-index:9;overflow:hidden;background:#15185a url(moodbg0.jpg) center/cover}
+#mood.show{display:block}
+/* Canva 기분 시안 그대로: 배경 그림 위에 투명 터치 영역 + 움직이는 모모 */
+#mood .mstage{position:absolute;left:50%;top:50%;width:calc(min(100vw,150vh)*.9);aspect-ratio:3/2;transform:translate(-50%,-50%);background:url(moodbg.jpg) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+#mood .faces button,#mood .later{position:absolute;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#mood .faces button{top:50%;height:32.71%;transition:transform .12s}
+#mood .faces button img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+#mood .faces button:nth-child(1){left:6.25%;width:20.05%}#mood .faces button:nth-child(2){left:23.7%;width:20.05%}#mood .faces button:nth-child(3){left:41.21%;width:18.82%}#mood .faces button:nth-child(4){left:57.49%;width:20.05%}#mood .faces button:nth-child(5){left:75%;width:20.05%}
+#mood .faces button:active{transform:translateY(5px) scale(.96);filter:brightness(1.08)}
+#mood .later{left:41.02%;top:83%;width:18.23%;height:6.35%;border-radius:12px}
+#mood .later:active{background:rgba(255,255,255,.12)}
+#mood button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 .p2 .cal .d .mo{position:absolute;top:1px;right:4px;font-size:min(18px,2.2vh);font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif}
 .note{text-align:center;color:var(--sub);font-size:14px;margin-top:18px}
 #party{position:fixed;inset:0;display:none;place-items:center;background:rgba(6,10,30,.85);z-index:9;text-align:center;color:#fff;padding:20px;--lit:var(--gold);--line:rgba(255,255,255,.3);--dot:#fff;--ring:transparent}
@@ -320,6 +325,128 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
 .restsw{display:block;background:#eef0fb;border-radius:16px;padding:12px 14px;font-weight:800}.restsw small{display:block;font-weight:500;color:#6b6790;margin-top:2px}.restsw input{width:22px;height:22px;vertical-align:-4px;margin-right:6px}
 #photo-prev{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#eef1f8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+/* 새 디자인(Canva 시안 1): 별밤 배경, 금빛 글씨, 빛나는 카드·별자리, 인형 발밑 빛 무대 */
+body.night:not(.xmas){background:#0b0f3a url(nightbg.jpg) center bottom/cover fixed}
+body.night:not(.xmas) #sky{opacity:.45}
+body.night{--ring:rgba(255,236,190,.38)}
+body.night:not(.xmas) #sky .cloud{display:none}
+body.night .sub{text-shadow:0 1px 3px #000a}
+h1,#party p{background:linear-gradient(#fff6b8,#ffd43b 55%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6b3a00) drop-shadow(0 0 12px rgba(255,200,60,.45))}
+h1::before,h1::after{content:"★";font-size:.5em;vertical-align:.5em;margin:0 .25em}
+#ring{filter:drop-shadow(0 0 10px rgba(255,214,107,.5))}
+.m{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c) 70%,transparent))}
+.mrow{position:relative;isolation:isolate}
+.mrow::before{content:"";position:absolute;z-index:-1;left:-3%;bottom:-10px;width:min(330px,60%);height:90px;bottom:-30px;background:url(pool.png) center/100% 100% no-repeat}
+body.night .bonus{border-color:#ffd66b;background:rgba(20,18,70,.45);box-shadow:0 0 18px rgba(255,214,107,.35)}
+.dots{border:1.5px solid rgba(255,214,107,.35)}
+.dots button.on{background:linear-gradient(#ffeb94,#ffc531);box-shadow:0 3px 0 #d98e00}
+.dots button::before{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;margin-right:6px}
+.dots button[data-p="0"]::before{content:"⭐"}.dots button[data-p="1"]::before{content:"📅"}.dots button[data-p="2"]::before{content:"🎁"}
+#party{--h:min(72vh,70vw);background:#0b0f3a url(partybg.jpg) center bottom/cover;--ring:rgba(255,214,107,.75)}
+#party p{font-size:min(60px,8vh);letter-spacing:-.02em}
+/* 완성 화면 = Canva 시안 1. 두 겹: .bgst = 배경(화면 꽉 채움, 아래 기준) + 모모·무이 춤 영상(발판 조명 위),
+   .stage = 링·별자리·"별자리 완성!" 투명 그림 + 버튼(늘 화면 안에 통째로). 좌표는 시안 1456x1088 기준 % */
+#party{padding:0;overflow:hidden;background:#141457}
+#party .bgst{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100vw,133.82vh);aspect-ratio:1456/1088;background:url(partybg.jpg) 0 0/100% 100% no-repeat}
+#party .pd{position:absolute;bottom:7.6%;width:auto;transform:translateX(-50%);pointer-events:none}
+/* Canva 영상: 인형이 프레임 높이의 모모 51%·무이 64%, 발 아래 여백 19%·14% → 발을 조명 위에. 크기는 시안의 85%(크게 늘리면 흐려 보임) */
+#party .pd.l{left:18.75%;--ch:min(62%,61vh);height:calc(var(--ch)/.51);bottom:calc(7.6% - var(--ch)/.51*.19)}
+#party .pd.r{left:81.9%;--ch:min(51%,50vh);height:calc(var(--ch)/.64);bottom:calc(7.6% - var(--ch)/.64*.143)}
+#party .stage{position:relative;z-index:1;flex:none;width:min(100vw,133.82vh);aspect-ratio:1456/1088;background:url(partytitle.png) 0 0/100% 100% no-repeat;container-type:inline-size;pointer-events:none}
+#party #bigc,#party .stage p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#party #yay{pointer-events:auto;position:absolute;left:31.25%;top:59.56%;width:37.5%;aspect-ratio:546/252;background:url(yaybtn.png) center/100% 100% no-repeat;color:#84400a;border:0;border-radius:0;box-shadow:none;min-height:0;padding:1.66cqw 0 0;font:400 5.08cqw "Jua","Noto Sans KR",sans-serif}
+/* 시안 맞춤 2: 둥근 제목 글꼴, 늘 빛나는 금빛 별자리 원, 더 큰 모모·무이 */
+h1,#party p{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:0}
+body.night{--ring:rgba(255,236,170,.72);--line:rgba(255,214,107,.6);--dot:rgba(255,232,160,.85)}
+.ring{--rw:min(80vw,46vh,440px)}
+@media (orientation:landscape){.ring{--rw:min(34vw,38vh,460px)}}
+@media (orientation:portrait){.ring{--rw:min(80vw,26vh)}}
+#ring{width:var(--rw);position:relative;z-index:1}
+body.night #ring,#party #bigc{background:url(ringglow.png) center/105% no-repeat}
+#momo{width:clamp(134px,21.5vh,222px)}#mui img{margin-bottom:-7.8%}
+/* 영상 틀(720x1280)에서 인형은 가운데 51% 높이·발 아래 19% 여백 → 위아래 빈 곳을 겹쳐서 인형만 자리 차지 */
+#momo video.mv{display:block;width:150%;height:auto;margin:-80% 0 -50.7% -25%;animation:none}#mui{width:clamp(108px,17.3vh,171px)}
+/* 실사 인형을 그림 배경에 녹이기: 금빛 테두리 빛 + 살짝 부드러운 색감 */
+body.night #momo .mimg,body.night #mui img{filter:saturate(1.12) contrast(.94) brightness(1.03) drop-shadow(0 0 2px rgba(255,240,200,.9)) drop-shadow(0 0 14px rgba(255,200,90,.55))}
+/* Canva 시안 부품 입히기: 그림 속 '몸통'이 요소 상자에 딱 맞도록 ::before 를 그림 여백만큼 바깥으로 늘림(inset 값 = 여백/몸통 크기) */
+.art{position:relative;isolation:isolate}
+.m,.m .lb,.bonus,.cnt,.gchip,.gear,.p2 .calbox,.p2 .side,.p2 .cal .d:not(.x){position:relative;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;outline:0!important}
+.m::before,.m .lb::before,.bonus::before,.cnt::after,.gchip::before,.gear::after,.dots::after,.dots button.on::after,.p2 .calbox::before,.p2 .side::before,.p2 .cal .d:not(.x)::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:0 0/100% 100% no-repeat}
+.page.p1{background:#0b0f3a url(todaybg.jpg) center/cover}
+body:not(.xmas).night{background:#0b0f3a}
+/* 오늘: 카드 5색 틀 */
+.m{filter:none}.m::after{display:none}
+.m::before{inset:-20.62% -14.04% -17.51% -25.53%;background-image:url(card_y.png)}
+#list li:nth-child(6n+2) .m::before{inset:-20.16% -15.68% -17.44% -22.88%;background-image:url(card_p.png)}
+#list li:nth-child(6n+3) .m::before{inset:-20.62% -8.82% -17.51% -20.59%;background-image:url(card_g.png)}
+#list li:nth-child(6n+4) .m::before{inset:-15.32% -12.5% -12.1% -19.35%;background-image:url(card_b.png)}
+#list li:nth-child(6n+5) .m::before{inset:-15.32% -16.47% -12.1% -22.49%;background-image:url(card_o.png)}
+#list li:nth-child(6n+6) .m::before{inset:-20.16% -15.68% -17.44% -22.88%;background-image:url(card_p.png);filter:hue-rotate(-60deg)}
+.m.on::before{filter:brightness(1.12) drop-shadow(0 0 14px rgba(255,236,150,.95))}
+.m:active{transform:translateY(5px);box-shadow:none}
+.m .lb{padding:.25em .9em;color:#6b3a0f;font:400 min(1em,10.5cqw) "Jua","Noto Sans KR",sans-serif}
+.m .lb::before{inset:-23.91% -13.99% -50% -7.69%;background-image:url(lbl.png)}
+/* 보너스·말풍선·위 버튼 */
+.bonus{min-height:64px;padding:0 40px;color:#fff3c4;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+.bonus::before{inset:-40.96% -6.09% -49.4% -7.14%;background-image:url(bonus.png)}
+.bonus.on{color:#ffd0ea}.bonus.on::before{filter:hue-rotate(-70deg) saturate(1.3)}
+.cnt{color:#1d2280;padding:14px 18px 14px 30px}.cnt::before{display:none}
+.cnt::after{inset:-62% -7% -42.5% -16%;background-image:url(bubble.png)}
+.gchip{color:#6b3a0f;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:19px;padding:0 18px}
+.gchip::before{inset:-46.67% -15.71% -51.67% -22.14%;background-image:url(chip.png)}
+#albumbtn::before{inset:-35.14% -17.84% -51.35% -17.37%;background-image:url(albumchip.png)}
+.gear{overflow:visible;color:#fff;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:18px}
+.gear::after{inset:-15% -1.06% -18.33% -2.13%;background-image:url(chipn.png)}
+.mrow::before{left:-10%;bottom:-48px;width:min(440px,76%);height:130px;background-image:url(glow.png);-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+/* 아래 화면 단추 */
+.dots{isolation:isolate;background:none;border:0;box-shadow:none;padding:6px 10px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dots::after{inset:-4.6% -3.66% -9.2% -3.87%;background-image:url(navbar.png)}
+.dots button{position:relative;isolation:isolate;color:#d9dcff;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:18px}
+.dots button.on{background:none;box-shadow:none;color:#6b3a0f}
+.dots button.on::after{inset:-33.75% -5.58% -40% -11.68%;background-image:url(navon.png)}
+/* 달력: 별밤 배경 + 남색 유리판 + 별 칸 */
+.page.p2{background:#0b0f3a url(calbg.jpg) center/cover}
+.p2 .calbox{color:#fff}.p2 .calbox::before{inset:-1.4% -2.67% -3.79% -1.95%;background-image:url(calpanel.png)}
+.p2 .box h2{color:#ffde59;font:400 30px "Jua","Noto Sans KR",sans-serif}
+.p2 .nav button{background:linear-gradient(#ffeb94,#ffc531);color:#84400a;box-shadow:0 4px 0 #d98e00,0 0 14px rgba(255,214,107,.6)}
+.p2 .cal .h{color:#c2b083}.p2 .cal .hw{color:#8f86b8}
+.p2 .cal .d:not(.x)::before{inset:-14.71% -12.71% -1.96% -2.54%;background-image:url(cell.png)}
+.p2 .cal .full:not(.x)::before{inset:-14.71% -.83% -1.96% -10.74%;background-image:url(cellstar.png)}
+.p2 .cal .full .st{visibility:hidden}
+.p2 .cal .d i{color:#e6e3ff}
+.p2 .cal .we:not(.x)::before{opacity:.45}.p2 .cal .we i{opacity:.6}
+.p2 .cal .part .pt{color:#ffd66b}
+.p2 .cal .t::after{content:"";position:absolute;inset:-2px;border-radius:16px;box-shadow:0 0 0 3px #ff5fd0,0 0 16px 3px rgba(255,95,208,.8),inset 0 0 12px rgba(255,95,208,.5);pointer-events:none}
+.p2 .side{overflow:visible}.p2 .side::before{inset:-4.07% -3.9% -3.79% -4.33%;background-image:url(side.png)}
+.p2 .side .dh{color:#2a2470;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+.p2 .side .ev{background:rgba(255,255,255,.7)}.p2 .side .soon{border-top-color:#c9c3f0}
+.page.p2{position:relative}.page.p2::after{content:"";position:absolute;right:0;bottom:70px;width:min(210px,17vw);aspect-ratio:327/257;background:url(muipeek.png) center/contain no-repeat;pointer-events:none}
+.p2 .total{color:#d9dcff}.p2 .total b{color:#ffde59}
+.p2 .side .dh{color:#fff}.p2 .side .goal{color:#d9dcff}.p2 .side .goal b{color:#ffde59}.p2 .side .goal small{color:#b9b4e0}.p2 .side .streak{color:#ff9bd2}.p2 .side .none{color:#b9b4e0}.p2 .side .soon{color:#d9dcff}.p2 .side .soon b{color:#fff}.p2 .side .ev{color:#2a2470}
+/* 기분 묻는 창도 시안 부품으로: 별밤 배경, 말풍선 질문, 5색 카드 틀, 크림 이름표, 남색 버튼 */
+/* 선물: 시안 그림 그대로(별 징검다리·선물상자 포함) 화면 꽉, 그 위에 진행·모모·사진만 얹음 */
+.page.p3{position:relative}.p3 header{position:relative;z-index:1}
+.gstage,.gstage.tall{position:absolute;inset:0;width:auto;max-width:none;margin:0;padding:0;border-radius:0;box-shadow:none;background:#10144f url(giftbg.jpg) center/cover no-repeat}
+.gstage.tall{background-position:center bottom;background-size:100% auto}
+.gstage .road{position:absolute;inset:0;width:100%;height:100%}
+.road .gbox{animation:none}
+.gstage .road{z-index:1}.gstage .gmomo{position:absolute;z-index:0;width:auto;pointer-events:none}
+.gstage.ready .road .gbox{animation:none}
+.road .dim{fill:#231d63;opacity:.55}
+.gban{position:absolute;z-index:1;left:50%;top:max(84px,11vh);transform:translateX(-50%);width:min(56vw,640px);aspect-ratio:6.624;display:grid;place-items:center;color:#fff;font:400 min(30px,3.6vh,2.6vw) "Jua","Noto Sans KR",sans-serif;text-shadow:0 2px 0 #c2347a;white-space:nowrap;pointer-events:none}
+.gban::before{content:"";position:absolute;z-index:-1;inset:-50.5% -5.38% -45.54% -6.58%;background:url(banner.png) 0 0/100% 100% no-repeat}
+.gstage.tall .gban{top:max(150px,16vh);width:min(86vw,560px);font-size:min(26px,4.2vw)}
+/* 오늘 화면 모모·무이·말풍선: Canva 시안 좌표 그대로 (링 지름 D 기준, 링 중심이 원점) */
+.ring{--D:calc(var(--rw)*.965)}
+#ring{margin-bottom:calc(var(--D)*.92)}
+.ring .mrow{position:absolute;left:50%;top:calc(var(--rw)/2);width:0;height:0;margin:0;display:block;gap:0;z-index:2}
+.ring .mrow::before{left:calc(var(--D)*-1.0);top:calc(var(--D)*1.11);bottom:auto;width:calc(var(--D)*1.35);height:calc(var(--D)*.36)}
+.ring #momo{position:absolute;left:calc(var(--D)*-.953);top:calc(var(--D)*.507);width:calc(var(--D)*.723);height:calc(var(--D)*.88)}
+.ring #momo video.mv{position:absolute;left:calc(var(--D)*-.097);top:calc(var(--D)*-.452);height:calc(var(--D)*1.588);width:auto;margin:0;max-width:none}
+.ring #mui{position:absolute;left:calc(var(--D)*-.217);top:calc(var(--D)*.742);width:calc(var(--D)*.451);height:calc(var(--D)*.648);margin:0}
+.ring #mui img{width:100%;height:auto;margin:0}
+.ring .cnt{position:absolute;left:calc(var(--D)*.18);top:calc(var(--D)*.75);transform:translateY(-50%);margin:0;flex:none;white-space:nowrap;width:max-content}
+.ring .vt{position:absolute;left:calc(var(--D)*.63);top:calc(var(--D)*.98);margin:0}
 </style>
 </head>
 <body class="day sunny">
@@ -332,7 +459,7 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
   <div class="hr"><button class="gchip" id="gchip" aria-label="선물 화면"></button><button class="gchip" id="bed" hidden aria-label="잠자리 모드">🌙</button><button class="gear" id="edit">설정</button></div>
 </header>
 <div class="top">
-  <div class="ring"><svg id="ring" viewBox="0 0 200 200" role="img" aria-label="오늘의 별자리"></svg><div class="mrow"><button id="momo" class="momo" aria-label="모모"></button><button id="mui" aria-label="무이"><img src="mui.png" alt="" draggable="false"><b>멍!</b></button><div class="cnt" id="cnt" aria-live="polite"></div><button class="vt" id="vt" aria-label="목소리 켜기/끄기"></button></div></div>
+  <div class="ring"><svg id="ring" viewBox="0 0 200 200" role="img" aria-label="오늘의 별자리"></svg><div class="mrow"><button id="momo" class="momo" aria-label="모모"></button><button id="mui" aria-label="무이"><img src="mui_c.png" alt="" draggable="false"><b>멍!</b></button><div class="cnt" id="cnt" aria-live="polite"></div><button class="vt" id="vt" aria-label="목소리 켜기/끄기"></button></div></div>
   <div id="today"></div>
 </div>
 </section>
@@ -363,14 +490,12 @@ dialog .sum{background:#fff8dc;border-radius:16px;padding:12px 14px;line-height:
   <div class="view"><div class="pol"><img id="mimg" alt="이번 달 추억 사진"><p id="mdate"></p><span class="ps s1">⭐</span><span class="ps s2">✨</span><span class="ps s3">🌟</span></div>
     <div class="tools"><button type="button" id="mre">다시 찍기</button><button type="button" id="mdel">지우기</button></div></div>
   <p id="mhint" aria-live="polite"></p><button type="button" id="mclose">닫기</button></div></div>
-<div id="mood" role="dialog" aria-modal="true" aria-label="오늘 기분"><div>
-  <div class="mq"><img src="momo.png" alt=""><span>오늘 기분<br>어땠어?</span></div>
+<div id="mood" role="dialog" aria-modal="true" aria-label="오늘 기분 어땠어?"><div class="mstage">
   <div class="faces" id="faces"></div>
-  <button class="later" id="later">나중에 할래</button></div></div>
+  <button class="later" id="later" aria-label="나중에 할래"></button></div></div>
 
-<div id="party" role="dialog" aria-modal="true" aria-label="별자리 완성"><div>
-  <svg viewBox="0 0 200 200" id="bigc"></svg>
-  <div id="pmomo"></div><p id="cheer">별자리 완성!</p><button id="yay">좋아요!</button></div></div>
+<div id="party" role="dialog" aria-modal="true" aria-label="별자리 완성"><div class="bgst"><video class="pd l" src="dance/momo2.mov" muted loop playsinline preload="auto" aria-hidden="true"></video><video class="pd r" src="dance/mui2.mov" muted loop playsinline preload="auto" aria-hidden="true"></video></div><div class="stage">
+  <svg viewBox="0 0 200 200" id="bigc"></svg><p id="cheer">별자리 완성!</p><button id="yay">좋아요!</button></div></div>
 
 <dialog id="dlg"><form id="form">
   <div class="sum" id="sum"></div>
@@ -516,27 +641,28 @@ function renderGifts(){
   $('gstage').style.setProperty('--bg',`url(${TH.bg})`);$('gstage').style.setProperty('--bgt',`url(${TH.bgTall})`);
   $('gchip').textContent=got?'🎁 받았어요!':ok?'🎁 선물 받을 수 있어!':`🎁 ${Math.min(n,g.n)}/${g.n}`;
   $('gstage').className='gstage'+(ok?' ready':'')+(innerHeight>innerWidth*1.1?' tall':'');
-  // star road: Momo (start) -> one star per finished day -> gift; the child's photo stands on the last lit star
-  const N=g.n,tall=innerHeight>innerWidth*1.1,Y=tall?{w:700,h:1000,m:[140,880],gb:[520,262,170],nm:[350,60],cv:u=>[210+290*u+150*Math.sin(u*Math.PI*2.4),800-370*u]}:{w:1000,h:540,m:[165,425],gb:[765,120,170],nm:[500,28],cv:u=>[250+560*u,440-190*u+75*Math.sin(u*Math.PI*2.2)]};const cv=Y.cv,S=Array.from({length:201},(_,i)=>cv(i/200)),L=[0];for(let i=1;i<S.length;i++)L.push(L[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));const P=Array.from({length:N},(_,k)=>{const d=L[200]*(N>1?k/(N-1):.5);let i=L.findIndex(v=>v>=d);return S[Math.max(0,i)]});const R=Math.max(16,Math.min(30,330/N));
-  const [mx,my]=Y.m,[gx,gy,gs]=Y.gb,at=got?[gx+gs*.5,gy-30]:n?[P[Math.min(n,N)-1][0]-(n>=N?70:0),P[Math.min(n,N)-1][1]-R-48]:[mx,my-120];
-    $('gstage').innerHTML=`<svg class="road" viewBox="0 0 ${Y.w} ${Y.h}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="별자리 ${n}개 완성, 선물까지 ${Math.max(0,N-n)}개">
-    <defs><clipPath id="cm"><circle cx="${mx}" cy="${my}" r="60"/></clipPath><clipPath id="ck"><circle cx="${at[0]}" cy="${at[1]}" r="42"/></clipPath></defs>
-    <defs><radialGradient id="stn" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".6" stop-color="#e3dccd"/><stop offset="1" stop-color="#b9ae99"/></radialGradient>
-      <radialGradient id="stl" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffe9a8"/><stop offset="1" stop-color="#e8c065"/></radialGradient></defs>
-    ${P.map(([x,y],k)=>{const sc=1.15-.35*(k/(N||1)),w=R*1.25*sc,h=w*.5,rot=((k*37)%13)-6,on=k<n;
-      return `<g transform="rotate(${rot} ${x.toFixed(0)} ${y.toFixed(0)})"><ellipse cx="${x.toFixed(0)}" cy="${(y+h*.45).toFixed(0)}" rx="${(w*1.05).toFixed(0)}" ry="${(h*.8).toFixed(0)}" fill="rgba(40,80,30,.22)"/><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${h.toFixed(0)}" fill="url(#${on?'stl':'stn'})"/><ellipse cx="${(x-w*.3).toFixed(0)}" cy="${(y-h*.35).toFixed(0)}" rx="${(w*.35).toFixed(0)}" ry="${(h*.22).toFixed(0)}" fill="#fff" opacity=".55"/></g>`+
-        (on?`<circle class="glow" style="animation-delay:-${k*.3}s" cx="${x.toFixed(0)}" cy="${(y-h*.9).toFixed(0)}" r="${(R*1.1*sc).toFixed(0)}" fill="#ffe066" opacity=".45"/><path d="${starPath(R*.95*sc,R*.43*sc,x,y-h*.9)}" fill="#ffc93c" stroke="#f0a400" stroke-width="3" stroke-linejoin="round"/>`
-            :`<path d="${starPath(R*.45*sc,R*.2*sc,x,y)}" fill="#fff" opacity=".6"/>`)}).join('')}
-    <circle cx="${mx}" cy="${my}" r="67" fill="#ffd43b"/><circle cx="${mx}" cy="${my}" r="60" fill="#cdeeff"/><image href="momo-face.png" x="${mx-60}" y="${my-60}" width="120" height="120" clip-path="url(#cm)"/>
-    <image class="gbox" id="gbox" href="gift.png" x="${gx}" y="${gy}" width="${gs}" height="${gs}"/>
-    ${got?`<text x="${gx+gs-30}" y="${gy+40}" font-size="64">🎉</text>`:''}
+  // 시안 그림(giftbg.jpg 1536x1024)에 이미 그려진 징검다리 11개 위에: 아직 안 간 돌은 어둡게, 모모는 출발 원판, 사진은 마지막 불 켜진 돌
+  const N=g.n,S=[[430,737,46],[530,762,46],[635,737,45],[722,690,44],[792,632,42],[830,572,41],[858,512,40],[932,452,39],[1020,432,39],[1112,458,40],[1205,502,41]],L=Math.round(S.length*Math.min(n,N)/N);
+  const tall=innerHeight>innerWidth*1.1,at=got?[1265,250]:L?[S[L-1][0],S[L-1][1]-95]:[175,560],pic2=pic;
+  $('gstage').innerHTML=`<div class="gban">${got?esc(g.t):ok?'선물상자를 눌러 봐!':`⭐ ${Math.min(n,N)} / ${N} · ${hintsNow().length?'상자를 눌러 힌트!':'무슨 선물일까?'}`}</div><svg class="road" viewBox="0 0 1536 1024" preserveAspectRatio="${tall?'xMidYMax meet':'xMidYMid slice'}" role="img" aria-label="별자리 ${n}개 완성, 선물까지 ${Math.max(0,N-n)}개">
+    <defs><clipPath id="ck"><circle cx="${at[0]}" cy="${at[1]}" r="42"/></clipPath><clipPath id="cg"><rect x="1150" y="240" width="225" height="245"/></clipPath><filter id="gl"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    ${S.map(([x,y,r],k)=>k<L?`<ellipse class="glow" style="animation-delay:-${k*.3}s" cx="${x}" cy="${y}" rx="${r*1.25}" ry="${r*.7}" fill="#ffe066" opacity=".35" filter="url(#gl)"/>`:`<ellipse class="dim" cx="${x}" cy="${y+2}" rx="${r+4}" ry="${r*.55}"/>`).join('')}
+    <rect id="gmomo-at" x="233" y="562" width="140" height="223" fill="none"/>
+    <g class="gbox" id="gbox" style="cursor:pointer"><rect x="1150" y="240" width="225" height="245" fill="transparent"/><image href="giftbg.jpg" width="1536" height="1024" clip-path="url(#cg)"/></g>
+    ${got?`<text x="1340" y="270" font-size="64">🎉</text>`:''}
     <g class="me" id="memo-node" style="cursor:pointer" role="button" aria-label="추억 사진"><circle cx="${at[0]}" cy="${at[1]}" r="49" fill="#ff8cc6"/><circle cx="${at[0]}" cy="${at[1]}" r="42" fill="#fff1a8"/>
-      ${pic?`<image href="${pic}" x="${at[0]-42}" y="${at[1]-42}" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40" opacity="${got?1:.45}">📷</text>`}<rect x="${at[0]-80}" y="${at[1]-96}" width="160" height="36" rx="18" fill="#fff" opacity=".92"/><text x="${at[0]}" y="${at[1]-70}" text-anchor="middle" font-size="22" font-weight="900" fill="#3b2a14">${memoURL?'우리 추억 📸':got?'사진 찍기! 📷':'선물 받으면 찰칵!'}</text></g>
-    <rect x="${Y.nm[0]-210}" y="${Y.nm[1]}" width="420" height="58" rx="29" fill="#ff8cc6" stroke="#fff" stroke-width="5"/><text x="${Y.nm[0]}" y="${Y.nm[1]+40}" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">${got?esc(g.t):ok?'선물상자를 눌러 봐!':`⭐ ${Math.min(n,N)} / ${N} · ${hintsNow().length?'상자를 눌러 힌트!':'무슨 선물일까?'}`}</text>
-  </svg>`;
+      ${pic2?`<image href="${pic2}" x="${at[0]-42}" y="${at[1]-42}" width="84" height="84" preserveAspectRatio="xMidYMid slice" clip-path="url(#ck)"/>`:`<text x="${at[0]}" y="${at[1]+14}" text-anchor="middle" font-size="40" opacity="${got?1:.6}">📷</text>`}<rect x="${at[0]-95}" y="${at[1]-100}" width="190" height="40" rx="20" fill="#fff6d8" stroke="#ffc531" stroke-width="3"/><text x="${at[0]}" y="${at[1]-71}" text-anchor="middle" font-size="23" font-family="Jua,Noto Sans KR,sans-serif" fill="#6b3a0f">${memoURL?'우리 추억 📸':got?'사진 찍기! 📷':'선물 받으면 찰칵!'}</text></g>
+  </svg>${momoVid('gmomo','cheer')}`;
+  const gv=$('gstage').querySelector('.gmomo');loopVid(gv);
+  requestAnimationFrame(()=>{const r=$('gmomo-at').getBoundingClientRect(),s=$('gstage').getBoundingClientRect(),h=r.height/.51;
+    Object.assign(gv.style,{height:h+'px',left:(r.left-s.left+r.width/2-h*.28125)+'px',top:(r.bottom-s.top-h*.813)+'px'})});
 }
 // 모모: knit bunny friend (picture made from the real doll)
-const momoImg=cls=>`<img class="${cls}" src="momo.png" alt="" draggable="false">`;
+// Canva 모모 춤 영상(dance/momo2.mov) 한 개를 상황별 구간만 반복: 오늘 0~4.5초 신나는 만세, 기분 창 5.5~7초 손 흔들며 인사, 선물 8~9.5초 두 팔 번쩍(기대)
+const MV={today:[0,4.5],hi:[5.5,7],cheer:[8,9.5]};
+const momoVid=(cls,k)=>`<video class="${cls}" data-k="${k}" src="dance/momo2.mov" poster="momo_c.png" muted playsinline autoplay preload="auto" aria-hidden="true"></video>`;
+function loopVid(v){const [a,b]=MV[v.dataset.k];const go=()=>{v.currentTime=a;v.play().catch(()=>{})};v.addEventListener('loadedmetadata',go,{once:true});if(v.readyState>=1)go();v.addEventListener('timeupdate',()=>{if(v.currentTime>b||v.currentTime<a-.05)v.currentTime=a});v.addEventListener('ended',go)}
+const momoImg=cls=>`<img class="${cls}" src="momo_c.png" alt="" draggable="false">`;
 const DID={hand:'손 씻고 왔구나',bag:'가방 걸고 왔구나',shirt:'옷 걸어 놓고 왔구나',sock:'양말 빨래통에 넣고 왔구나',shoe:'신발 정리하고 왔구나',teeth:'양치하고 왔구나',cup:'물 마시고 왔구나',book:'책 읽고 왔구나',toy:'장난감 정리하고 왔구나',potty:'화장실 다녀왔구나',bath:'목욕하고 왔구나',snack:'간식 맛있게 먹었구나'};
 // 지우 -> 지우야, 하은 -> 하은아
 const call=n=>n?n+(((n.charCodeAt(n.length-1)-0xAC00)%28)?'아':'야'):'';
@@ -618,7 +744,7 @@ $('today').addEventListener('click',e=>{
     momoTalk(`${DID[m.i]||m.t+' 했구나'}! 멋져${who?' '+who:''}!`);
   },full?2700:350);
   if(at<0)setTimeout(()=>full?bark('b3','멍멍멍!'):bark('b1','왈!'),full?1900:150);
-  if(at<0){chime(true);setTimeout(thump,180);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('bigc').classList.remove('seq');void $('bigc').getBoundingClientRect();$('bigc').classList.add('seq');$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');$('yay').focus()}}else chime(false);
+  if(at<0){chime(true);setTimeout(thump,180);if(dn.length>=5&&was<5){setTimeout(confetti,500);$('bigc').innerHTML=constellation(5);$('bigc').classList.remove('seq');void $('bigc').getBoundingClientRect();$('bigc').classList.add('seq');$('cheer').textContent=(st.kid?st.kid+'의 ':'')+'별자리 완성!';$('party').classList.add('show');document.querySelectorAll('#party .pd').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});$('yay').focus()}}else chime(false);
 });
 $('yay').addEventListener('click',()=>$('party').classList.remove('show'));
 
@@ -687,7 +813,8 @@ async function findCity(name){
     const g=r.results&&r.results[0];if(g){st.lat=g.latitude;st.lon=g.longitude;save();weather()}}catch(e){}
 }
 
-$('momo').innerHTML=momoImg('mimg');$('pmomo').innerHTML='<img class="yay" src="momo-yay.png" alt="" draggable="false"><img class="pmui" src="mui.png" alt="" draggable="false"><i>✨</i><i>⭐</i><i>✨</i><i>💫</i>';
+$('momo').innerHTML=momoVid('mimg mv','today');loopVid($('momo').firstChild);
+
 // gifts: a parent confirms, then the stars are spent
 $('gchip').addEventListener('click',()=>pg.scrollTo({left:2*pg.clientWidth,behavior:still()?'auto':'smooth'}));
 $('gstage').addEventListener('click',e=>{if(e.target.closest('#memo-node')){if(memo||st.gotM[today.slice(0,7)])return openMemo();const h=$('ghint');h.textContent='선물 받으면 같이 사진 찍자! 📸';h.classList.remove('show');void h.offsetWidth;h.classList.add('show');return}if(!e.target.closest('#gbox'))return;const ym=today.slice(0,7),g=st.gift;
@@ -699,7 +826,7 @@ $('gstage').addEventListener('click',e=>{if(e.target.closest('#memo-node')){if(m
   st.gotM[ym]=1;save()});
 $('rok').addEventListener('click',()=>{$('reveal').className='';render();if(!memo)openMemo(null,'선물이랑 같이<br>사진 찍을까? 📸')});
 // mood: once a weekday afternoon, after daycare
-$('faces').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" style="--c:${m.c}"><b>${m.e}</b>${m.t}</button>`).join('');
+$('faces').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" aria-label="${m.t}"><img src="mbtn${i+1}.png" alt=""></button>`).join('');
 const askMood=()=>{const n=new Date();if(weekend(n)||st.rest[key(n)]||n.getHours()<13||st.mood[key(n)]!=null||$('party').classList.contains('show'))return;$('mood').classList.add('show');if(AC&&AC.state==='running')playClips(['moru/q0'])};
 $('faces').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=MOODS[+b.dataset.m];
   st.mood[today]=+b.dataset.m;save();$('mood').classList.remove('show');render();momoVO([[['moru/q'+(+b.dataset.m+1)],m.q]])});
@@ -730,7 +857,7 @@ console.assert(kindOf(0)==='sunny'&&kindOf(3)==='cloudy'&&kindOf(61)==='rain'&&k
 if(XMAS){const v=$('tree');v.src=TH.video;v.hidden=false;
   // skip the empty first seconds so the tree is always there
   v.addEventListener('loadedmetadata',()=>{v.currentTime=6});v.addEventListener('timeupdate',()=>{if(v.currentTime>19.4)v.currentTime=6});v.play().catch(()=>{})}
-render();weather();askMood();
+render();weather();askMood();if(/[?&]mood\b/.test(location.search))$('mood').classList.add('show');
 setInterval(weather,30*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(AC)ac();render();askMood();if(memo&&memo.ym!==today.slice(0,7))loadMemo();if(!st.wx||Date.now()-(st.wx.at||0)>15*60*1000)weather()}});
 // two pages: swipe or tap the pills
